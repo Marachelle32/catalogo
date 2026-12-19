@@ -332,7 +332,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.classList.contai
 const btn=document.createElement('button');
 btn.id='pvOpen'; btn.className='pill';
 btn.innerHTML=`<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Crea la tua offerta`;
-const row2=$('#row2')||$('#contact'); row2.appendChild(btn);
+const row2=$('#row2'), ct=$('#contact'); if(row2) row2.insertBefore(btn,row2.querySelector('#contact')); else ct.insertBefore(btn,ct.firstChild);
 btn.onclick=()=>open(($('#read')||{}).dataset?.p);
 // e dentro ogni scheda
 const cardB=$('#cardB');

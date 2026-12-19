@@ -203,6 +203,17 @@ button:disabled{opacity:.3;cursor:default}
 #contact .l{display:none!important}
 @media(min-width:760px){#bar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
  #nav{display:flex!important;gap:8px}#row2{display:flex}#contact{display:flex!important}#contact .pill{height:46px;padding:0 13px}#contact .l{display:inline!important}#pvOpen{flex:none;padding:0 16px}}
+
+/* 19/12: due righe su telefono, Chiama e WhatsApp tondi accanto a Crea la tua offerta; spazio per la barra del browser di Telegram */
+html,body{height:100dvh}
+#row2 #contact{display:flex!important;gap:8px;flex:none}
+#row2 #contact .pill{width:48px;min-width:48px;height:48px;padding:0;font-size:0;gap:0}
+#row2 #contact .ic{width:28px;height:28px}
+#pvOpen{min-width:0;font-size:15px;padding:0 10px}
+@media(max-width:419px){#pvOpen .ic{display:none}#row2 #read{padding:0 11px}}
+@media(max-width:380px){#row2{gap:6px}#row2 #contact{gap:6px}#row2 #contact .pill{width:44px;min-width:44px;height:46px}#row2 #read svg{display:none}#row2 #read{padding:0 10px}#pvOpen{font-size:14px;padding:0 6px}}
+html.tg #foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+@media(min-width:760px){#row2 #contact .pill{width:auto;height:46px;padding:0 13px;font-size:15px;gap:7px}#row2 #contact .ic{width:26px;height:26px}#pvOpen .ic{display:grid}#pvOpen{padding:0 16px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -218,10 +229,10 @@ button:disabled{opacity:.3;cursor:default}
     </div>
     <div id="row2">
 <button id="read" class="pill off" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Scheda</button>
-    </div>
     <div id="contact">
       <a id="call" class="pill" href="tel:+393386472147"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama<span class="l">· 338 6472147</span></a>
       <a id="wa" class="pill" href="https://wa.me/393386472147" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a>
+    </div>
     </div>
   </div>
 </div>
@@ -237,8 +248,9 @@ button:disabled{opacity:.3;cursor:default}
   </div>
 </div>
 <script>
+if(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(navigator.userAgent)) document.documentElement.classList.add('tg');
 {
-const VER='1912f', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
+const VER='1912g', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 // clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
 const HOT=[[5,7,7,37.27,86,4.2],[5,8,7,41.48,86,4.2],[5,10,7,45.68,86,4.2],[5,11,7,49.88,86,4.2],[5,12,7,54.08,86,4.2],[5,14,7,58.28,86,4.2],[5,15,7,62.48,86,4.2],[5,17,7,66.69,86,4.2],[5,18,7,70.89,86,4.2],[5,19,7,75.09,86,4.2],[5,21,7,79.29,86,4.2],[5,22,7,83.49,86,4.2],[5,23,7,87.87,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
@@ -473,7 +485,7 @@ layout();
 setTimeout(fromHash,300);
 }
 </script>
-<script src="disponibilita.js?v=1912f"></script>
-<script src="preventivo.js?v=1912f"></script>
+<script src="disponibilita.js?v=1912g"></script>
+<script src="preventivo.js?v=1912g"></script>
 </body>
 </html>
