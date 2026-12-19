@@ -119,8 +119,8 @@ const catName=()=>(CAT.find(c=>c[0]===S.cat)||[])[1]||'';
 
 // ---------- interfaccia ----------
 const ui=document.createElement('div');
-ui.id='pv'; ui.setAttribute('role','dialog'); ui.setAttribute('aria-modal','true'); ui.setAttribute('aria-label','Preventivo in 2 minuti');
-ui.innerHTML=`<div id="pvS"><div id="pvH"><div><div class="pvk">Preventivo in 2 minuti</div><div id="pvBar"><i></i></div></div><button id="pvX" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div id="pvB"></div><div id="pvF"><button id="pvBack">Indietro</button><button id="pvNext">Avanti</button></div></div>`;
+ui.id='pv'; ui.setAttribute('role','dialog'); ui.setAttribute('aria-modal','true'); ui.setAttribute('aria-label','Crea la tua offerta');
+ui.innerHTML=`<div id="pvS"><div id="pvH"><div><div class="pvk">Crea la tua offerta</div><div id="pvBar"><i></i></div></div><button id="pvX" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div id="pvB"></div><div id="pvF"><button id="pvBack">Indietro</button><button id="pvNext">Avanti</button></div></div>`;
 document.body.appendChild(ui);
 const B=$('#pvB'), next=$('#pvNext'), back=$('#pvBack');
 
@@ -331,11 +331,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.classList.contai
 // pulsante nella barra, a sinistra di Chiama
 const btn=document.createElement('button');
 btn.id='pvOpen'; btn.className='pill';
-btn.innerHTML=`<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Preventivo<span class="l"> in 2 minuti</span>`;
-const contact=$('#contact'); contact.insertBefore(btn,contact.firstChild);
+btn.innerHTML=`<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Crea la tua offerta`;
+const row2=$('#row2')||$('#contact'); row2.appendChild(btn);
 btn.onclick=()=>open(($('#read')||{}).dataset?.p);
 // e dentro ogni scheda
 const cardB=$('#cardB');
-if(cardB) new MutationObserver(()=>{const ac=cardB.querySelector('.ac'); if(ac&&!ac.querySelector('.pvcard')){const b=document.createElement('a'); b.href='#'; b.className='pvcard'; b.innerHTML='<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Preventivo in 2 minuti'; b.onclick=e=>{e.preventDefault(); const p=($('#read')||{}).dataset?.p; $('#cardC').click(); open(p)}; ac.insertBefore(b,ac.firstChild)}}).observe(cardB,{childList:true});
+if(cardB) new MutationObserver(()=>{const ac=cardB.querySelector('.ac'); if(ac&&!ac.querySelector('.pvcard')){const b=document.createElement('a'); b.href='#'; b.className='pvcard'; b.innerHTML='<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Crea la tua offerta'; b.onclick=e=>{e.preventDefault(); const p=($('#read')||{}).dataset?.p; $('#cardC').click(); open(p)}; ac.insertBefore(b,ac.firstChild)}}).observe(cardB,{childList:true});
 if(location.hash==='#preventivo') setTimeout(()=>open(),300);
 })();
