@@ -77,6 +77,9 @@ const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','ag
 const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const dataLunga=s=>{const d=new Date(s+'T12:00');return `${GG[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}`};
 const fascia=s=>s.replace('-','–');
+// contiguous slots become one range: 18-20 + 20-22 → 18–22
+const orari=a=>{const o=[]; a.forEach(x=>{const [p,q]=x.split('-'); const l=o[o.length-1]; if(l&&l[1]===p) l[1]=q; else o.push([p,q])}); return o.map(([p,q])=>p+'–'+q).join(' e ')};
+const dataBreve=s=>{const d=new Date(s+'T12:00'); return `${GG[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
 
 let S={}, step=0, mese=0;
 const reset=()=>{S={cat:'',f:'',eta:'',n:0,formula:'',vol:null,gioc:null,ore:'',part:0,note:'',comune:'',luogo:'',data:'',slot:[],nodata:false,palline:null,nome:'',tel:'',mail:'',rich:'',code:''};step=0;mese=0};
@@ -92,18 +95,18 @@ function calc(){
   const L=[]; let unit=0, nome=f.n, gift='', incl=INCL[S.f], durata='';
   const n=S.n, fx=n<=20?'fino a 20':'da 21 a 40';
   if(f.t==='compleanno'){
-    L.push([`Festa al circo per ${n} invitati (fascia ${fx})`, S.eta==='35'?(n<=20?400:600):(n<=20?300:600)]);
+    L.push([`${f.n} · ${n} invitati`, S.eta==='35'?(n<=20?400:600):(n<=20?300:600)]);
     if(S.eta==='6'&&S.palline) L.push([`Set di 3 palline per ogni invitato, costruite insieme · ${n} × 5 €`,5*n]);
     durata='2 ore';
   } else if(f.t==='naso'){
-    if(S.formula==='lab'){L.push([`Spettacolo + laboratorio per ${n} bambini (fascia ${fx})`, n<=20?500:600]); incl=INCL.nasolab; durata='1 ora'}
-    else {L.push(['Spettacolo di circo-teatro',300]); durata='30 minuti'}
+    if(S.formula==='lab'){L.push([`${f.n}, spettacolo + laboratorio · ${n} bambini`, n<=20?500:600]); incl=INCL.nasolab; durata='1 ora'}
+    else {L.push([`${f.n}, spettacolo di 30 minuti`,300]); durata='30 minuti'}
   } else if(f.t==='piccoli'){
-    L.push([`Piccolo circo per i bambini degli invitati, fino a ${n} bambini`, CFG.piccoliInvitati]); durata='concordata con voi';
+    L.push([`${f.n} · fino a ${n} bambini`, CFG.piccoliInvitati]); durata='concordata con voi';
   } else {
     unit=S.vol?10:15;
     if(S.f!=='festa') {nome=S.vol?F.famiglie.n:F.citta.n; incl=INCL[S.vol?'famiglie':'citta']}
-    const nf=Math.max(n,CFG.minBambiniGrandi); L.push([n<CFG.minBambiniGrandi?`Quota minima: ${nf} bambini × ${unit} €`:`${n} bambini × ${unit} €`, nf*unit]);
+    const nf=Math.max(n,CFG.minBambiniGrandi); L.push([n<CFG.minBambiniGrandi?`${f.n} · quota minima ${nf} bambini × ${unit} €`:`${f.n} · ${n} bambini × ${unit} €`, nf*unit]);
     if(S.vol) gift='Laboratorio di formazione al circo-teatro per i genitori volontari, 2 ore';
     durata='2 ore';
   }
@@ -157,7 +160,7 @@ function render(){
   else if(id==='dove'){h=`<h2>Dove si fa?</h2><h3>Comune</h3><input id="pvCom" type="text" autocomplete="address-level2" placeholder="Es. Treviso" value="${esc(S.comune)}"><h3>Al chiuso o all\u2019aperto?</h3><div class="pvrow">${ch('luogo','Al chiuso','Al chiuso')}${ch('luogo','All\u2019aperto','All\u2019aperto')}${ch('luogo','Da decidere','Da decidere')}</div><p class="pvh">La trasferta è compresa entro ${CFG.trasfertaGratisKm} km. Se piove troviamo insieme un altro spazio o un\u2019altra data.</p>`}
   else if(id==='quando'){h=`<h2>Quando?</h2><p class="pvp">Scegliete un giorno e la fascia oraria: la teniamo da parte per voi finché non ci sentiamo.</p>${cal()}`}
   else if(id==='extra'){h=`<h2>Un regalo per tutti?</h2><div class="pvgrid">${ch('palline',true,'<b>Sì, il set di 3 palline per ogni invitato</b><small>Le costruiamo insieme durante la festa e ognuno se le porta a casa · 5 € a bambino</small>')}${ch('palline',false,'<b>No, grazie</b>')}</div>`}
-  else if(id==='fine') h=fine();
+  else if(id==='fine'){h=fine(); loadPdf().catch(()=>{})}
   B.innerHTML=h; B.scrollTop=0; valid();
   const n=$('#pvN'); if(n) n.oninput=()=>{S.n=+n.value||0; const hh=$('#pvNh'); if(hh&&stepH) hh.textContent=stepH(S.n); valid()};
 }
@@ -198,31 +201,31 @@ function riepilogo(){
   const f=F[S.f], c=calc(), r=[];
   r.push(['Chi organizza',catName()]);
   r.push(['Proposta',c?c.nome:f.n]);
-  if(f.t==='compleanno') r.push(['Invitati',`${S.n} (${S.eta==='35'?'3–5 anni':'dai 6 anni'})`]);
+  if(f.t==='compleanno') r.push(['Invitati',`${S.n}, ${S.eta==='35'?'3–5 anni':'dai 6 anni'}`]);
   else if(f.t==='naso') r.push(['Formula',S.formula==='lab'?`Spettacolo + laboratorio, ${S.n} bambini`:'Solo spettacolo']);
   else if(f.t==='piccoli') r.push(['Bambini',S.n]);
   else if(f.t==='grandi') {r.push(['Bambini',S.n]); r.push(['Genitori volontari',S.vol?'sì':'no']); r.push(['Anche i genitori giocano',S.gioc?'sì':'no'])}
   else {r.push(['Partecipanti',S.n]); if(S.note) r.push(['Note',S.note])}
   if(S.palline) r.push(['Extra','Set di 3 palline per ogni invitato']);
   r.push(['Dove',S.comune+(S.luogo?', '+S.luogo.toLowerCase():'')]);
-  r.push(['Data',S.nodata?'da decidere':`${dataLunga(S.data)}, ore ${S.slot.map(fascia).join(' e ')}${D.giorni[S.data]==='rosso'?' (giorno occupato, preferenza)':''}`]);
-  if(c) r.push(['Stima',eur(c.tot)+(c.sc?` (${CFG.natale.nome} −${CFG.natale.sconto*100}% incluso)`:'')]);
+  r.push(['Data',S.nodata?'da decidere':`${dataLunga(S.data)}, ore ${orari(S.slot)}${D.giorni[S.data]==='rosso'?' (giorno occupato, preferenza)':''}`]);
+  if(c) r.push(['Stima',eur(c.tot)+(c.sc?` (sconto di Natale incluso)`:'')]);
   return r}
 function rifCode(){if(!S.code) S.code='MAR-'+iso(today).slice(5).replace('-','')+'-'+String(Math.floor(1000+Math.random()*9000)); return S.code}
 function waText(){
-  const r=riepilogo(), g=k=>k.map(n=>r.find(x=>x[0]===n)).filter(Boolean), ln=a=>a.map(([k,v])=>`${k}: ${v}`).join('\n');
-  const st=r.find(x=>x[0]==='Stima');
-  const ev=r.filter(x=>!['Dove','Data','Stima'].includes(x[0]));
-  return [`Ciao Michele! Ecco la mia richiesta dal Preventivo in 2 minuti.\nRif: ${rifCode()}`,
-    `*La richiesta*\n`+ln(ev),
-    `*Quando e dove*\n`+ln(g(['Data','Dove'])),
-    st?`*Stima: ${st[1].replace(/ \(.*$/,'')}*${/\(/.test(st[1])?' '+st[1].replace(/^[^(]*/,''):''}`:'',
-    `*I miei contatti*\nNome: ${S.nome}\nTelefono: ${S.tel}\nEmail: ${S.mail}`+(S.rich?`\nRichiamatemi: di ${S.rich.toLowerCase()}`:'')
-  ].filter(Boolean).join('\n\n')}
+  const r=riepilogo(), v=k=>(r.find(x=>x[0]===k)||[])[1];
+  const data=S.nodata?'da decidere':`${dataBreve(S.data)}, ${orari(S.slot)}${D.giorni[S.data]==='rosso'?' (preferenza, giorno occupato)':''}`;
+  const det=r.filter(x=>!['Chi organizza','Proposta','Dove','Data','Stima'].includes(x[0])).map(([k,x])=>`${k}: ${x}`);
+  const st=v('Stima');
+  return [`*Richiesta di preventivo*\nRif: ${rifCode()}`,
+    [`Proposta: ${v('Proposta')}`,`Chi organizza: ${v('Chi organizza')}`,...det,`Data: ${data}`,`Dove: ${v('Dove')}`].join('\n')+(st?`\n*Stima: ${st}*`:''),
+    `Nome: ${S.nome}\nTelefono: ${S.tel}\nEmail: ${S.mail}`+(S.rich?`\nRichiamare: di ${S.rich.toLowerCase()}`:'')
+  ].join('\n\n')}
 // PDF summary the client can keep (jsPDF loaded only when asked)
 function loadPdf(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script'); t.src='jspdf.min.js'; t.onload=ok; t.onerror=ko; document.head.appendChild(t)})}
 function pdfRiepilogo(){
-  loadPdf().then(()=>{
+  if(!window.jspdf) return loadPdf().then(pdfRiepilogo).catch(()=>alert('Non riesco a creare il PDF: riprovate tra poco.'));
+  (()=>{
     const T=x=>String(x).replace(/\u2212/g,'-').replace(/\u00b7/g,'·');
     const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}), c=calc(), r=riepilogo(), W=210, M=20;
     const ink=[27,26,23], red=[217,64,42], grey=[110,104,96];
@@ -246,14 +249,17 @@ function pdfRiepilogo(){
       if(c.sc) money(`${CFG.natale.nome} -${CFG.natale.sconto*100}%`,'-'+eur(c.sc));
       y+=1; doc.setDrawColor(...ink); doc.line(M,y-3.5,W-M,y-3.5); y+=1.5; money('Totale',eur(c.tot),true);
       y+=2; doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...grey);
-      const nt=doc.splitTextToSize(T(`Prezzo finale, senza IVA da aggiungere. È una stima senza impegno: la confermiamo dopo una breve telefonata. Per fermare la data basta un acconto del 20% (${eur(c.acc)}). Se piove troviamo insieme un altro spazio o un'altra data, senza costi.`),W-M*2);
+      const nt=doc.splitTextToSize(T(`Prezzo finale, senza IVA da aggiungere. È una stima senza impegno: la confermiamo dopo una breve telefonata. Per fermare la data basta un acconto del 20%, cioè ${c.acc} euro. Se piove troviamo insieme un altro spazio o un'altra data, senza costi.`),W-M*2);
       doc.text(nt,M,y); y+=nt.length*4.6}
     else {sec('Il preventivo'); doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...ink); const nt=doc.splitTextToSize('Questa proposta la costruiamo su misura: vi mandiamo il preventivo entro 24 ore.',W-M*2); doc.text(nt,M,y); y+=nt.length*5}
     doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink); doc.text('Ci sentiamo presto!',M,268);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...grey);
     doc.text(T(`Michele · +39 338 647 2147 · marachelle32.github.io/catalogo`),M,275);
-    doc.save(`Riepilogo Marachelle ${rifCode()}.pdf`);
-  }).catch(()=>alert('Non riesco a creare il PDF: riprovate tra poco.'))}
+    const name=`Riepilogo Marachelle ${rifCode()}.pdf`;
+    let file=null; try{file=new File([doc.output('blob')],name,{type:'application/pdf'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:'Riepilogo della richiesta'}).catch(e=>{if(e&&e.name!=='AbortError') doc.save(name)});
+    else doc.save(name);
+  })()}
 
 function fine(){
   const c=calc();
@@ -264,8 +270,9 @@ function fine(){
   <h3>Quando preferite che vi chiamiamo?</h3><div class="pvrow">${['Mattina','Pomeriggio','Sera'].map(o=>ch('rich',o,o)).join('')}</div>
   <div class="pvact"><a id="pvWa" class="pvbig wa" target="_blank" rel="noopener" href="#"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>Invia e fermate la data</a>
   <a class="pvbig" href="tel:+${CFG.tel}"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a></div>
+  <p class="pvh pvpriv">Usiamo nome, telefono ed email solo per rispondervi: il sito non salva nulla. <a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p>
   <p class="pvh">Ci arriva il riepilogo su WhatsApp e uno dei nostri trapezisti vi richiamerà entro 24 ore per confermare tutto insieme.</p>
-  <div id="pvOk" hidden><b>Grazie!</b> Abbiamo tenuto da parte la vostra richiesta. A presto, al telefono.<button id="pvPdf" class="pvbig pvpdf" type="button"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica il riepilogo (PDF)</button></div>`}
+  <div id="pvOk" hidden><b>Grazie!</b> Abbiamo tenuto da parte la vostra richiesta. Inviateci anche il riepilogo in PDF: resta nella chat, per voi e per noi.<button id="pvPdf" class="pvbig pvpdf" type="button"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Invia o salva il riepilogo (PDF)</button></div>`}
 
 function valid(){
   const id=steps()[step]; let ok=true;

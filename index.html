@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://marachelle32.github.io/catalogo/anteprima.jpg">
 <link rel="icon" href="t/01.jpg">
 <meta name="description" content="Spettacoli, laboratori ed eventi di circo-teatro. Catalogo 2027.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#16130F;--ink:#F3EADB;--red:#D9402A;--ocra:#E7B23A}
 *{box-sizing:border-box;min-width:0}
@@ -181,6 +181,7 @@ button:disabled{opacity:.3;cursor:default}
 .pvact{display:grid;gap:8px;margin-top:18px}
 .pvbig{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;font-weight:800;text-decoration:none;background:#1B1A17;color:#F3EADB}
 .pvbig.wa{background:#1F8A4C;color:#fff}.pvbig.dis{opacity:.4}
+.pvpriv{font-size:12.5px;margin-top:2px}.pvpriv a{color:inherit;font-weight:700}
 #pvOk{margin-top:12px;background:#D6E8C8;padding:12px;border-radius:12px}
 #pvOk .pvpdf{margin-top:10px;width:100%;background:#1B1A17;color:#F3EADB;border:0;cursor:pointer;font:inherit;font-weight:700}
 @media(max-width:480px){#nav{gap:5px}#nav .pill{padding:0 10px;font-size:14px;gap:5px}#pager button{min-width:36px;width:36px}#num{min-width:50px;white-space:nowrap}#nav .pill{padding:0 9px}}
@@ -218,7 +219,7 @@ button:disabled{opacity:.3;cursor:default}
 </div>
 <script>
 {
-const VER='1912d', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
+const VER='1912e', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 // clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
 const HOT=[[5,7,7,37.27,86,4.2],[5,8,7,41.48,86,4.2],[5,10,7,45.68,86,4.2],[5,11,7,49.88,86,4.2],[5,12,7,54.08,86,4.2],[5,14,7,58.28,86,4.2],[5,15,7,62.48,86,4.2],[5,17,7,66.69,86,4.2],[5,18,7,70.89,86,4.2],[5,19,7,75.09,86,4.2],[5,21,7,79.29,86,4.2],[5,22,7,83.49,86,4.2],[5,23,7,87.87,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
@@ -453,7 +454,7 @@ layout();
 setTimeout(fromHash,300);
 }
 </script>
-<script src="disponibilita.js?v=1912d"></script>
-<script src="preventivo.js?v=1912d"></script>
+<script src="disponibilita.js?v=1912e"></script>
+<script src="preventivo.js?v=1912e"></script>
 </body>
 </html>

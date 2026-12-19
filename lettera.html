@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Lettera d'incarico · Marachelle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--ink:#1B1A17;--cream:#F3EADB;--red:#D9402A;--ocra:#E7B23A;--grey:#6B6257}
 *{box-sizing:border-box}
@@ -131,7 +131,8 @@ $('nat').checked=new Date().toISOString().slice(0,10)<='2027-01-07';
 
 $('parse').onclick=()=>{
   const t=$('msg').value.replace(/[*_]/g,''), get=k=>{const m=new RegExp('^'+k+':\\s*(.+)$','mi').exec(t); return m?m[1].trim():''};
-  $('rif').value=get('Rif'); $('cli').value=get('Nome'); if(get('Telefono')) $('tcl').value=get('Telefono'); if(get('Email')) $('eml').value=get('Email');
+  const rif=get('Rif')||((/MAR-\d{4}-\d{4}/.exec(t)||[])[0]||'');
+  $('rif').value=rif; $('cli').value=get('Nome'); if(get('Telefono')) $('tcl').value=get('Telefono'); if(get('Email')) $('eml').value=get('Email');
   const c=CAT.find(c=>c[1]===get('Chi organizza')); if(c){$('cat').value=c[0]; $('mode').value=c[2]}
   let f=get('Proposta'); $('fmt').value=f; const F=FMT[f]||{};
   $('sub').value=F.sub||''; $('inc').value=(F.inc||[]).join('\n'); $('gift').value=F.gift||'';
@@ -140,12 +141,12 @@ $('parse').onclick=()=>{
   const nb=/(\d+)/.exec(get('Bambini')||get('Invitati')||get('Partecipanti')||get('Formula')); $('nb').value=nb?nb[1]:'';
   const n=nb?+nb[1]:0, natale=/Natale/.test(get('Stima')); if(natale) $('nat').checked=true;
   const fx=n<=20?'fino a 20':'da 21 a 40', lines=[];
-  if(f==='Compleanno al circo'){const e35=/3–5/.test(get('Invitati')); lines.push([`Festa al circo per ${n} invitati (fascia ${fx})`, e35?(n<=20?400:600):(n<=20?300:600)]);
+  if(f==='Compleanno al circo'){const e35=/3–5/.test(get('Invitati')); lines.push([`Compleanno al circo · ${n} invitati`, e35?(n<=20?400:600):(n<=20?300:600)]);
     if(/palline/i.test(get('Extra'))) lines.push([`Set di 3 palline per ogni invitato, costruite insieme · ${n} × 5 €`,5*n]);
 }
-  else if(f==="Col naso all'insù"){ if(/laboratorio/i.test(get('Formula'))){lines.push([`Spettacolo + laboratorio per ${n} bambini (fascia ${fx})`, n<=20?500:600]); $('inc').value='Spettacolo di 30 minuti\nLaboratorio di 30 minuti in cui i bambini provano gli attrezzi'} else lines.push(['Spettacolo di circo-teatro, 30 minuti',300])}
-  else if(f==='Piccoli invitati') lines.push([`Piccolo circo per i bambini degli invitati, fino a ${n} bambini`,750]);
-  else if(FMT[f]){const vol=/s[iì]/i.test(get('Genitori volontari')); const nf=Math.max(n,75); lines.push([n<75?`Quota minima: ${nf} bambini × ${vol?10:15} €`:`${n} bambini × ${vol?10:15} €`, nf*(vol?10:15)]); if(vol) $('gift').value=FMT['Famiglie in gioco'].gift;}
+  else if(f==="Col naso all'insù"){ if(/laboratorio/i.test(get('Formula'))){lines.push([`Col naso all'insù, spettacolo + laboratorio · ${n} bambini`, n<=20?500:600]); $('inc').value='Spettacolo di 30 minuti\nLaboratorio di 30 minuti in cui i bambini provano gli attrezzi'} else lines.push(["Col naso all'insù, spettacolo di 30 minuti",300])}
+  else if(f==='Piccoli invitati') lines.push([`Piccoli invitati · fino a ${n} bambini`,750]);
+  else if(FMT[f]){const vol=/s[iì]/i.test(get('Genitori volontari')); const nf=Math.max(n,75); lines.push([n<75?`${f} · quota minima ${nf} bambini × ${vol?10:15} €`:`${f} · ${n} bambini × ${vol?10:15} €`, nf*(vol?10:15)]); if(vol) $('gift').value=FMT['Famiglie in gioco'].gift;}
   $('lin').value=lines.length?lines.map(l=>l.join(' ; ')).join('\n'):`${f} ; `;
   draw();
 };
