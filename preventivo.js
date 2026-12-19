@@ -74,12 +74,12 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=new Date(); today.setHours(0,0,0,0);
 const natale=()=>iso(today)<=CFG.natale.fino;
 const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const GG=['dom','lun','mar','mer','gio','ven','sab'];
+const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const dataLunga=s=>{const d=new Date(s+'T12:00');return `${GG[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}`};
 const fascia=s=>s.replace('-','–');
 
 let S={}, step=0, mese=0;
-const reset=()=>{S={cat:'',f:'',eta:'',n:0,formula:'',vol:null,gioc:null,ore:'',part:0,note:'',comune:'',luogo:'',data:'',slot:[],nodata:false,palline:null,nome:'',tel:'',mail:'',rich:''};step=0;mese=0};
+const reset=()=>{S={cat:'',f:'',eta:'',n:0,formula:'',vol:null,gioc:null,ore:'',part:0,note:'',comune:'',luogo:'',data:'',slot:[],nodata:false,palline:null,nome:'',tel:'',mail:'',rich:'',code:''};step=0;mese=0};
 reset();
 
 function steps(){const f=F[S.f], a=['chi','format','dett','dove','quando'];
@@ -204,13 +204,56 @@ function riepilogo(){
   else if(f.t==='grandi') {r.push(['Bambini',S.n]); r.push(['Genitori volontari',S.vol?'sì':'no']); r.push(['Anche i genitori giocano',S.gioc?'sì':'no'])}
   else {r.push(['Partecipanti',S.n]); if(S.note) r.push(['Note',S.note])}
   if(S.palline) r.push(['Extra','Set di 3 palline per ogni invitato']);
-  r.push(['Dove',S.comune+(S.luogo?' · '+S.luogo.toLowerCase():'')]);
-  r.push(['Data',S.nodata?'da decidere':`${dataLunga(S.data)} · ${S.slot.map(fascia).join(', ')}${D.giorni[S.data]==='rosso'?' (giorno occupato, preferenza)':''}`]);
+  r.push(['Dove',S.comune+(S.luogo?', '+S.luogo.toLowerCase():'')]);
+  r.push(['Data',S.nodata?'da decidere':`${dataLunga(S.data)}, ore ${S.slot.map(fascia).join(' e ')}${D.giorni[S.data]==='rosso'?' (giorno occupato, preferenza)':''}`]);
   if(c) r.push(['Stima',eur(c.tot)+(c.sc?` (${CFG.natale.nome} −${CFG.natale.sconto*100}% incluso)`:'')]);
   return r}
+function rifCode(){if(!S.code) S.code='MAR-'+iso(today).slice(5).replace('-','')+'-'+String(Math.floor(1000+Math.random()*9000)); return S.code}
 function waText(){
-  const code='MAR-'+iso(today).slice(5).replace('-','')+'-'+String(Math.floor(1000+Math.random()*9000));
-  return `Ciao Michele! Ecco la mia richiesta dal Preventivo in 2 minuti.\nRif: ${code}\nNome: ${S.nome}\nTelefono: ${S.tel}\nEmail: ${S.mail}\n`+riepilogo().map(([k,v])=>`${k}: ${v}`).join('\n')+(S.rich?`\nRichiamatemi: ${S.rich.toLowerCase()}`:'')}
+  const r=riepilogo(), g=k=>k.map(n=>r.find(x=>x[0]===n)).filter(Boolean), ln=a=>a.map(([k,v])=>`${k}: ${v}`).join('\n');
+  const st=r.find(x=>x[0]==='Stima');
+  const ev=r.filter(x=>!['Dove','Data','Stima'].includes(x[0]));
+  return [`Ciao Michele! Ecco la mia richiesta dal Preventivo in 2 minuti.\nRif: ${rifCode()}`,
+    `*La richiesta*\n`+ln(ev),
+    `*Quando e dove*\n`+ln(g(['Data','Dove'])),
+    st?`*Stima: ${st[1].replace(/ \(.*$/,'')}*${/\(/.test(st[1])?' '+st[1].replace(/^[^(]*/,''):''}`:'',
+    `*I miei contatti*\nNome: ${S.nome}\nTelefono: ${S.tel}\nEmail: ${S.mail}`+(S.rich?`\nRichiamatemi: di ${S.rich.toLowerCase()}`:'')
+  ].filter(Boolean).join('\n\n')}
+// PDF summary the client can keep (jsPDF loaded only when asked)
+function loadPdf(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script'); t.src='jspdf.min.js'; t.onload=ok; t.onerror=ko; document.head.appendChild(t)})}
+function pdfRiepilogo(){
+  loadPdf().then(()=>{
+    const T=x=>String(x).replace(/\u2212/g,'-').replace(/\u00b7/g,'·');
+    const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}), c=calc(), r=riepilogo(), W=210, M=20;
+    const ink=[27,26,23], red=[217,64,42], grey=[110,104,96];
+    let y=24;
+    doc.setFillColor(243,234,219); doc.rect(0,0,W,297,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.setTextColor(...ink); doc.text('Circollettivo Marachelle',M,y);
+    doc.setFillColor(...red); doc.circle(W-M-3,y-2,3,'F');
+    doc.setDrawColor(...grey); doc.setLineDashPattern([0.6,1.6],0); doc.setLineWidth(.5); doc.line(M,y+6,W-M-9,y+6); doc.setLineDashPattern([],0);
+    y+=22; doc.setFontSize(22); doc.text('Riepilogo della vostra richiesta',M,y);
+    y+=8; doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...grey);
+    doc.text(T(`Rif. ${rifCode()} · ${dataLunga(iso(today))}`),M,y);
+    const sec=(t)=>{y+=13; doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setTextColor(...red); doc.text(t.toUpperCase(),M,y); y+=2.5; doc.setDrawColor(...ink); doc.setLineWidth(.3); doc.line(M,y,W-M,y); y+=6.5};
+    const row=(k,v)=>{doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...grey); doc.text(T(k),M,y);
+      doc.setTextColor(...ink); const L=doc.splitTextToSize(T(v),W-M-70); doc.text(L,M+50,y); y+=L.length*5+1.8};
+    sec('La richiesta'); r.filter(x=>x[0]!=='Stima').forEach(([k,v])=>row(k,String(v)));
+    sec('Contatti'); row('Nome',S.nome); row('Telefono',S.tel); row('Email',S.mail); if(S.rich) row('Richiamateci','di '+S.rich.toLowerCase());
+    if(c){sec('La stima');
+      const money=(a,v,b)=>{doc.setFont('helvetica',b?'bold':'normal'); doc.setFontSize(b?12:10.5); doc.setTextColor(...ink); const L=doc.splitTextToSize(T(a),W-M*2-35); doc.text(L,M,y); doc.text(T(v),W-M,y,{align:'right'}); y+=L.length*5+1.8};
+      c.L.forEach(([a,v])=>money(a,eur(v)));
+      if(c.gift) money('In regalo: '+c.gift,'0 €');
+      if(c.sc) money(`${CFG.natale.nome} -${CFG.natale.sconto*100}%`,'-'+eur(c.sc));
+      y+=1; doc.setDrawColor(...ink); doc.line(M,y-3.5,W-M,y-3.5); y+=1.5; money('Totale',eur(c.tot),true);
+      y+=2; doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...grey);
+      const nt=doc.splitTextToSize(T(`Prezzo finale, senza IVA da aggiungere. È una stima senza impegno: la confermiamo dopo una breve telefonata. Per fermare la data basta un acconto del 20% (${eur(c.acc)}). Se piove troviamo insieme un altro spazio o un'altra data, senza costi.`),W-M*2);
+      doc.text(nt,M,y); y+=nt.length*4.6}
+    else {sec('Il preventivo'); doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...ink); const nt=doc.splitTextToSize('Questa proposta la costruiamo su misura: vi mandiamo il preventivo entro 24 ore.',W-M*2); doc.text(nt,M,y); y+=nt.length*5}
+    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink); doc.text('Ci sentiamo presto!',M,268);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...grey);
+    doc.text(T(`Michele · +39 338 647 2147 · marachelle32.github.io/catalogo`),M,275);
+    doc.save(`Riepilogo Marachelle ${rifCode()}.pdf`);
+  }).catch(()=>alert('Non riesco a creare il PDF: riprovate tra poco.'))}
 
 function fine(){
   const c=calc();
@@ -222,7 +265,7 @@ function fine(){
   <div class="pvact"><a id="pvWa" class="pvbig wa" target="_blank" rel="noopener" href="#"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>Invia e fermate la data</a>
   <a class="pvbig" href="tel:+${CFG.tel}"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a></div>
   <p class="pvh">Ci arriva il riepilogo su WhatsApp e uno dei nostri trapezisti vi richiamerà entro 24 ore per confermare tutto insieme.</p>
-  <div id="pvOk" hidden><b>Grazie!</b> Abbiamo tenuto da parte la vostra richiesta. A presto, al telefono.</div>`}
+  <div id="pvOk" hidden><b>Grazie!</b> Abbiamo tenuto da parte la vostra richiesta. A presto, al telefono.<button id="pvPdf" class="pvbig pvpdf" type="button"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica il riepilogo (PDF)</button></div>`}
 
 function valid(){
   const id=steps()[step]; let ok=true;
@@ -253,6 +296,7 @@ ui.addEventListener('click',e=>{
   const st=e.target.closest('[data-st]'); if(st){const n=$('#pvN'); S.n=Math.max(+n.min,Math.min(+n.max,(S.n||0)+ +st.dataset.st)); n.value=S.n; const hh=$('#pvNh'); if(hh&&stepH) hh.textContent=stepH(S.n); valid(); return}
   const m=e.target.closest('[data-m]'); if(m){mese+=+m.dataset.m; render(); return}
   const d=e.target.closest('[data-d]'); if(d){S.data=d.dataset.d; S.slot=[]; S.nodata=false; render(); const h=B.querySelector('.pvslot'); h&&h.scrollIntoView({block:'nearest',behavior:'smooth'}); return}
+  if(e.target.closest('#pvPdf')){pdfRiepilogo(); return}
   const sl=e.target.closest('[data-sl]'); if(sl){const x=sl.dataset.sl; S.slot=S.slot.includes(x)?S.slot.filter(y=>y!==x):[...S.slot,x].sort((a,b)=>CFG.slot.indexOf(a)-CFG.slot.indexOf(b)); sl.classList.toggle('on'); valid(); return}
   if(e.target.closest('[data-nd]')){S.nodata=!S.nodata; if(S.nodata){S.data='';S.slot=[]} render(); return}
   const w=e.target.closest('#pvWa'); if(w){if(w.classList.contains('dis')){e.preventDefault(); const f=S.nome.trim().length<2?'#pvNome':S.tel.replace(/\D/g,'').length<8?'#pvTel':'#pvMail'; $(f).focus(); $(f).classList.add('pverr'); return} setTimeout(()=>{$('#pvOk').hidden=false},400)}

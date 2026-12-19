@@ -130,7 +130,7 @@ $('dt').value=new Date().toISOString().slice(0,10);
 $('nat').checked=new Date().toISOString().slice(0,10)<='2027-01-07';
 
 $('parse').onclick=()=>{
-  const t=$('msg').value, get=k=>{const m=new RegExp('^'+k+':\\s*(.+)$','mi').exec(t); return m?m[1].trim():''};
+  const t=$('msg').value.replace(/[*_]/g,''), get=k=>{const m=new RegExp('^'+k+':\\s*(.+)$','mi').exec(t); return m?m[1].trim():''};
   $('rif').value=get('Rif'); $('cli').value=get('Nome'); if(get('Telefono')) $('tcl').value=get('Telefono'); if(get('Email')) $('eml').value=get('Email');
   const c=CAT.find(c=>c[1]===get('Chi organizza')); if(c){$('cat').value=c[0]; $('mode').value=c[2]}
   let f=get('Proposta'); $('fmt').value=f; const F=FMT[f]||{};

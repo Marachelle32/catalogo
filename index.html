@@ -182,6 +182,10 @@ button:disabled{opacity:.3;cursor:default}
 .pvbig{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;font-weight:800;text-decoration:none;background:#1B1A17;color:#F3EADB}
 .pvbig.wa{background:#1F8A4C;color:#fff}.pvbig.dis{opacity:.4}
 #pvOk{margin-top:12px;background:#D6E8C8;padding:12px;border-radius:12px}
+#pvOk .pvpdf{margin-top:10px;width:100%;background:#1B1A17;color:#F3EADB;border:0;cursor:pointer;font:inherit;font-weight:700}
+@media(max-width:480px){#nav{gap:5px}#nav .pill{padding:0 10px;font-size:14px;gap:5px}#pager button{min-width:36px;width:36px}#num{min-width:50px;white-space:nowrap}#nav .pill{padding:0 9px}}
+#idxB[hidden]{display:none}
+@media(max-width:374px){#nav #idxB{font-size:0;gap:0;padding:0 12px}#nav #idxB svg{display:block!important}}
 </style>
 </head>
 <body>
@@ -191,6 +195,7 @@ button:disabled{opacity:.3;cursor:default}
   <div id="bar">
     <div id="nav">
       <button id="menuB" class="pill" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sezioni</button>
+      <button id="idxB" class="pill" aria-label="Torna all'indice"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h2M3 9h2M3 13.5h2M8 4.5h7M8 9h7M8 13.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Indice</button>
       <div id="pager"><button id="prev" aria-label="Pagina precedente"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11.5 3 5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="num" aria-live="polite">1 / 24</div><button id="next" aria-label="Pagina successiva"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m6.5 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <button id="read" class="pill off" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Scheda</button>
     </div>
@@ -213,8 +218,8 @@ button:disabled{opacity:.3;cursor:default}
 </div>
 <script>
 {
-const N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg');
-const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg');
+const VER='1912d', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
+const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 // clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
 const HOT=[[5,7,7,37.27,86,4.2],[5,8,7,41.48,86,4.2],[5,10,7,45.68,86,4.2],[5,11,7,49.88,86,4.2],[5,12,7,54.08,86,4.2],[5,14,7,58.28,86,4.2],[5,15,7,62.48,86,4.2],[5,17,7,66.69,86,4.2],[5,18,7,70.89,86,4.2],[5,19,7,75.09,86,4.2],[5,21,7,79.29,86,4.2],[5,22,7,83.49,86,4.2],[5,23,7,87.87,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
 const SECS=[
@@ -228,11 +233,11 @@ const EXTRA=[['Copertina',1,'inizio'],['Chi siamo',2,'chi-siamo'],['Perché il c
 const stage=document.getElementById('stage'), book=document.getElementById('book'), num=document.getElementById('num');
 const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), hint=document.getElementById('hint');
 const thumbs=document.getElementById('thumbs'), menu=document.getElementById('menu');
-const readB=document.getElementById('read'), card=document.getElementById('card');
+const idxB=document.getElementById('idxB'), readB=document.getElementById('read'), card=document.getElementById('card');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let spread=false, W=0, H=0, leaves=[], ang=[], cur=0, page=0, moving=0;
 
-const loaded=SRC.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=s}));
+const loaded=SRC.slice(0,3).map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=s}));
 Promise.race([Promise.all(loaded.slice(0,3)),new Promise(r=>setTimeout(r,4000))]).then(()=>document.getElementById('load').remove());
 
 thumbs.innerHTML=TH.map((t,i)=>`<button data-p="${i+1}" aria-label="Pagina ${i+1}" style="background-image:url(${t})"></button>`).join('');
@@ -240,7 +245,7 @@ document.getElementById('secs').innerHTML=SECS.map(s=>`<div class="sec"><button 
 document.getElementById('extra').innerHTML=EXTRA.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('');
 
 const hots=n=>HOT.filter(h=>h[0]===n).map(([,to,x,y,w,h])=>`<div class="hot" data-p="${to}" role="link" aria-label="Vai a pagina ${to}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`).join('');
-function face(n,cls){return n?`<div class="face ${cls}" style="background-image:url(${SRC[n-1]})">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
+function face(n,cls){return n?`<div class="face ${cls}" data-bg="${SRC[n-1]}">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
 function layout(){
   const pad=stage.clientWidth<700?0:24, bw=stage.clientWidth-pad, bh=stage.clientHeight-(pad?20:6);
   spread=bw>bh*1.15 && bw>=700;
@@ -265,6 +270,8 @@ function paint(i,top){
   l.style.setProperty('--s',(Math.sin(-a*Math.PI/180)*.6).toFixed(3));
   l.style.visibility=(!spread && a<=-179.5)?'hidden':'visible';
 }
+function near(i){return i>=cur-2&&i<=cur+2}
+function refresh(){leaves.forEach((l,i)=>{const on=near(i); l.style.display=on?'':'none'; l.querySelectorAll('.face[data-bg]').forEach(f=>{const u=on?`url("${f.dataset.bg}")`:''; if(f.style.backgroundImage!==u&&(on||f.style.backgroundImage)) f.style.backgroundImage=u})})}
 function update(){
   const L=leaves.length;
   book.style.transform=spread?`translateX(${cur===0?-W/2:cur===L?W/2:0}px)`:'none';
@@ -275,6 +282,7 @@ function update(){
     [...thumbs.children].forEach((b,i)=>b.classList.toggle('on',shown.includes(i+1)));
   const sc=shown.slice().reverse().find(p=>SCHEDE[p]); readB.classList.toggle('off',!sc); readB.disabled=!sc; readB.dataset.p=sc||'';
   const on=thumbs.children[shown[0]-1];
+  refresh(); idxB.hidden=shown.includes(5);
   thumbs.scrollTo({left:on.offsetLeft-thumbs.clientWidth/2+on.offsetWidth/2,behavior:reduce?'auto':'smooth'});
 }
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
@@ -300,8 +308,8 @@ function go(n){
   if(moving||t===cur) return;
   const from=cur, k=Math.abs(t-from), gap=Math.min(70,450/k), d=k>1?520:700;
   cur=t; update();
-  if(t>from) for(let i=from;i<t;i++) tween(i,-180,d,(i-from)*gap);
-  else for(let i=from-1;i>=t;i--) tween(i,0,d,(from-1-i)*gap);
+  if(t>from){const s=Math.max(from,t-2); for(let i=from;i<s;i++){ang[i]=-180;paint(i)} for(let i=s;i<t;i++) tween(i,-180,d,(i-s)*gap)}
+  else{const s=Math.min(from,t+2); for(let i=from-1;i>=s;i--){ang[i]=0;paint(i)} for(let i=s-1;i>=t;i--) tween(i,0,d,(s-1-i)*gap)}
   hideHint();
 }
 function hideHint(){hint.style.opacity=0}
@@ -327,6 +335,7 @@ thumbs.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b) 
 const openMenu=()=>{menu.classList.add('open'); document.getElementById('close').focus()};
 const closeMenu=()=>{menu.classList.remove('open'); document.getElementById('menuB').focus()};
 document.getElementById('menuB').onclick=openMenu;
+idxB.onclick=()=>{hideHint(); go(5)};
 document.getElementById('close').onclick=closeMenu;
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b){closeMenu(); setTimeout(()=>go(+b.dataset.p),200)} else if(e.target===menu) closeMenu()});
 addEventListener('keydown',e=>{
@@ -394,7 +403,7 @@ function zFit(){const vw=innerWidth, vh=innerHeight; fw=Math.min(vw,vh*400/566);
 function zAt(ns,cx,cy){ns=cl(ns,1,5); ztx=cx-(cx-ztx)*ns/zs; zty=cy-(cy-zty)*ns/zs; zs=ns; zApply()}
 function zLoad(p){
   zp=p; zn.textContent=p+' / '+N; zi.src=SRC[p-1];
-  const hi=new Image(); hi.onload=()=>{if(zp===p) zi.src=hi.src}; hi.src='z/'+String(p).padStart(2,'0')+'.jpg';
+  const hi=new Image(); hi.onload=()=>{if(zp===p) zi.src=hi.src}; hi.src='z/'+String(p).padStart(2,'0')+'.jpg?v='+VER;
   document.getElementById('zprev').disabled=p<=1; document.getElementById('znext').disabled=p>=N;
 }
 function zOpen(p,sc,cx,cy){
@@ -444,7 +453,7 @@ layout();
 setTimeout(fromHash,300);
 }
 </script>
-<script src="disponibilita.js"></script>
-<script src="preventivo.js"></script>
+<script src="disponibilita.js?v=1912d"></script>
+<script src="preventivo.js?v=1912d"></script>
 </body>
 </html>
