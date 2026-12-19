@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRCOLLETTIVO CATALOGO 2027</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circollettivo Marachelle">
+<meta property="og:title" content="CIRCOLLETTIVO CATALOGO 2027">
+<meta property="og:description" content="Spettacoli, laboratori ed eventi di circo-teatro. Sfoglia il catalogo 2027 di Marachelle.">
+<meta property="og:url" content="https://marachelle32.github.io/catalogo/">
+<meta property="og:image" content="https://marachelle32.github.io/catalogo/anteprima.jpg">
+<meta property="og:image:secure_url" content="https://marachelle32.github.io/catalogo/anteprima.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Copertina del catalogo Marachelle 2027">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CIRCOLLETTIVO CATALOGO 2027">
+<meta name="twitter:description" content="Spettacoli, laboratori ed eventi di circo-teatro. Sfoglia il catalogo 2027 di Marachelle.">
+<meta name="twitter:image" content="https://marachelle32.github.io/catalogo/anteprima.jpg">
+<link rel="icon" href="t/01.jpg">
+<meta name="description" content="Spettacoli, laboratori ed eventi di circo-teatro. Catalogo 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16130F;--ink:#F3EADB;--red:#D9402A;--ocra:#E7B23A}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 40%,#2A241D 0%,var(--bg) 70%);color:var(--ink);font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+#stage{isolation:isolate;z-index:0;flex:1;display:flex;align-items:center;justify-content:center;perspective:2400px;touch-action:pan-y;cursor:grab;position:relative}
+#stage.drag{cursor:grabbing}
+#book{position:relative;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.leaf{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F3EADB center/cover no-repeat;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.face.b{transform:rotateY(180deg)}
+.face.blank{background:#E9DECC}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--s,0);background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(255,255,255,.08))}
+.face.b::after{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(255,255,255,.08))}
+.spread .face.f::before,.spread .face.b::before{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none;z-index:1}
+.spread .face.f::before{left:0;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent)}
+.spread .face.b::before{right:0;background:linear-gradient(270deg,rgba(0,0,0,.22),transparent)}
+.hot{position:absolute;border-radius:4px;cursor:pointer;z-index:2;transition:background .2s,box-shadow .2s}
+.hot:hover,.hot.lit{background:rgba(231,178,58,.22);box-shadow:0 0 0 2px rgba(231,178,58,.8)}
+#foot{padding:6px 12px 12px;display:grid;gap:8px}
+#prog{height:3px;background:rgba(243,234,219,.15);border-radius:3px;overflow:hidden}
+#prog i{display:block;height:100%;background:var(--ocra);width:0;transition:width .4s}
+#thumbs{position:relative;display:flex;gap:6px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+#thumbs::-webkit-scrollbar{display:none}
+#thumbs button{flex:none;width:38px;height:54px;border-radius:3px;padding:0;background:#333 center/cover;opacity:.55;transition:opacity .2s,transform .2s}
+#thumbs button.on{opacity:1;box-shadow:0 0 0 2px var(--ocra);transform:translateY(-2px)}
+#thumbs button:hover{opacity:.9}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:rgba(243,234,219,.1);border:0;border-radius:999px;min-width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+button:hover{background:rgba(243,234,219,.2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ocra);outline-offset:2px}
+button:disabled{opacity:.3;cursor:default}
+#menuB{padding:0 16px;font-weight:700;grid-auto-flow:column;gap:8px}
+#num{min-width:64px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#call{color:var(--ink);text-decoration:none;font-weight:700;background:var(--red);border-radius:999px;padding:11px 18px;white-space:nowrap}
+#hint{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);background:rgba(22,19,15,.88);padding:8px 14px;border-radius:999px;font-size:13px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.8}
+#menu{position:fixed;inset:0;background:rgba(10,8,6,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+#menu.open{opacity:1;pointer-events:auto}
+#sheet{background:#F3EADB;color:#1B1A17;width:min(560px,100%);max-height:88%;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px 24px;transform:translateY(30px);transition:transform .25s}
+#menu.open #sheet{transform:none}
+#sheet h2{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0 0 4px;font-weight:800}
+#sheet>p{margin:0 0 14px;color:#4E473E}
+.sec{border-top:1.5px solid #1B1A17;padding:10px 0}
+.sec>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:44px}
+.sec button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sec .sw{width:36px;height:36px;border-radius:4px;flex:none}
+.sec b{font-size:18px;letter-spacing:-.02em;flex:1}
+.sec small{font-weight:700}
+.fm{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px 48px}
+.fm button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(27,26,23,.08)}
+.fm button:hover,.fm button:focus-visible{background:rgba(217,64,42,.15)}
+#close{position:sticky;top:0;float:right;background:rgba(27,26,23,.08);color:#1B1A17}
+.small{display:flex;flex-wrap:wrap;gap:8px;border-top:1.5px solid #1B1A17;padding-top:12px}
+.small button{all:unset;cursor:pointer;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;background:rgba(27,26,23,.08)}
+#wa{color:#fff;text-decoration:none;font-weight:700;background:#1F8A4C;border-radius:999px;padding:11px 16px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+#read{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;height:auto;padding:10px 18px;background:#F3EADB;color:#1B1A17;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:opacity .25s;grid-auto-flow:column;gap:8px}
+#read[hidden]{display:none}
+#card{position:fixed;inset:0;background:rgba(10,8,6,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+#card.open{opacity:1;pointer-events:auto}
+#cardS{background:#F3EADB;color:#1B1A17;width:min(560px,100%);max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:20px 22px 28px;font-size:17px;line-height:1.45;-webkit-user-select:text;user-select:text}
+#cardS .k{font-size:14px;font-weight:700;color:#6B6257}
+#cardS h2{font-size:32px;line-height:1.02;letter-spacing:-.03em;margin:2px 0 8px;font-weight:800}
+#cardS .pr{font-weight:600;margin:0 0 14px}
+#cardS dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px;border-top:1.5px solid #1B1A17;padding-top:12px}
+#cardS dt{font-weight:700;color:#6B6257;font-size:15px}#cardS dd{margin:0;font-weight:600}
+#cardS h3{font-size:18px;margin:16px 0 6px;font-weight:800}
+#cardS ol{margin:0;padding-left:22px}#cardS li{margin:0 0 6px}
+#cardS .ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#cardS .ac a{flex:1;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:999px;padding:13px 16px}
+#cardC{position:sticky;top:0;float:right;background:rgba(27,26,23,.08);color:#1B1A17}
+@media(max-width:520px){#wa .l,#call .l{display:none}#wa{padding:11px 14px;font-size:14px}}
+@media(max-width:520px){#bar{gap:8px}#call{padding:11px 14px;font-size:14px}#menuB{padding:0 12px}#thumbs button{width:32px;height:45px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="load">Apro il catalogo…</div><div id="book"></div><div id="hint">Scorri, tocca il bordo o scegli una sezione</div><button id="read" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Leggi la scheda</button></div>
+<div id="foot">
+  <div id="prog"><i></i></div>
+  <div id="thumbs" aria-label="Pagine del catalogo"></div>
+  <div id="bar">
+    <button id="menuB" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sezioni</button>
+    <button id="prev" aria-label="Pagina precedente"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11.5 3 5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="num" aria-live="polite">1 / 24</div>
+    <button id="next" aria-label="Pagina successiva"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m6.5 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a id="call" href="tel:+393386472147">Chiama<span class="l"> Michele · 338 6472147</span></a>
+    <a id="wa" href="https://wa.me/393386472147" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp<span class="l"> · scriveteci</span></a>
+  </div>
+</div>
+<div id="card" role="dialog" aria-modal="true" aria-label="Scheda del format"><div id="cardS"><button id="cardC" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="cardB"></div></div></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Sezioni del catalogo">
+  <div id="sheet">
+    <button id="close" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <h2>Cosa state cercando?</h2>
+    <p>Toccate la sezione o direttamente la proposta che vi interessa.</p>
+    <div id="secs"></div>
+    <div class="small" id="extra"></div>
+  </div>
+</div>
+<script>
+{
+const N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg');
+const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg');
+// clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
+const HOT=[[5,7,7,34.76,86,4.42],[5,8,7,39.18,86,4.42],[5,10,7,43.6,86,4.42],[5,11,7,48.02,86,4.42],[5,12,7,52.43,86,4.42],[5,14,7,56.85,86,4.42],[5,15,7,61.27,86,4.42],[5,17,7,65.68,86,4.42],[5,18,7,70.1,86,4.42],[5,19,7,74.52,86,4.42],[5,21,7,78.93,86,4.42],[5,22,7,83.35,86,4.42],[5,23,7,87.94,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
+const SECS=[
+ {name:'CIRCO A SCUOLA',p:6,c:'#E7B23A',id:'scuola',f:[['CIRCOndari',7],['La festa grande',8]]},
+ {name:'CIRCO SOCIALE E INCLUSIVO',p:9,c:'#E59A2F',id:'sociale',f:[['Primo lancio',10],['Passaggi',11],['Piazza aperta',12]]},
+ {name:'ESTATE',p:13,c:'#EE8A4C',id:'estate',f:[['Estate in pista',14],['Sotto casa',15]]},
+ {name:'SPETTACOLI ED EVENTI',p:16,c:'#8C3A52',id:'spettacoli',f:[["Col naso all'insù",17],['Famiglie in gioco',18],['La città del circo',19]]},
+ {name:'FESTE PRIVATE',p:20,c:'#3D3F86',id:'feste',f:[['Compleanno al circo',21],['Piccoli invitati',22]]}];
+const SCHEDE={"7": {"kind": "Rassegna nelle scuole", "title": "CIRCOndari", "promise": "Una rassegna itinerante di circo e teatro che attraversa le scuole del Veneto.", "facts": ["Tutti gli ordini di scuola", "Una settimana o un mese", "Fino a 20 per classe", "A scuola, in tutto il Veneto"], "steps": [["Il pacchetto", "Settimana o mese, più circo o più arti performative."], ["Quattro discipline", "Teatro, giocoleria, acrobatica ed equilibrismo."], ["La restituzione", "Su richiesta, un saluto finale aperto ai genitori."]], "stepslabel": "Come si svolge", "res": ["Coordinazione", "Autoefficacia", "Il coraggio di provarci"], "reslabel": "Obiettivi", "incl": "attrezzatura, progettazione con gli insegnanti, relazione finale. Ripetibile per più classi.", "inclabel": "Incluso", "senza": "portiamo tutto noi, basta una palestra o un'aula ampia."}, "8": {"kind": "Festa della scuola", "title": "La festa grande", "promise": "La festa di primavera o di fine anno diventa un grande evento di circo.", "facts": ["Scuole e comitati genitori", "2 ore", "Fino a 150 bambini", "Spazio ampio, valutato insieme"], "steps": [["L'occasione", "Pasqua, primavera o la festa di fine anno."], ["La formula", "Famiglie in gioco o La città del circo, a scelta."], ["La festa", "Spettacolo, prove per tutti e un grande saluto."]], "stepslabel": "Come si svolge", "res": ["Genitori e figli<br>fianco a fianco", "Una scuola che si fa conoscere", "Una festa che si ricorda"], "reslabel": "Obiettivi", "incl": "attrezzatura, spettacolo d'apertura, progettazione con la scuola o il comitato genitori", "inclabel": "Incluso", "senza": "un formato già collaudato con 150 bambini."}, "10": {"kind": "Laboratorio inclusivo", "title": "Primo lancio", "promise": "Un primo incontro con il circo, a misura di ognuno, per ogni gruppo fragile.", "facts": ["Tutti i gruppi fragili", "5 incontri, massimo 2 ore", "Fino a 10–12 partecipanti", "Concordato con la struttura"], "steps": [["Si apre il sipario", "Un piccolo spettacolo, offerto da noi."], ["Esplorare", "Attrezzi, ritmo ed equilibrio, senza fretta."], ["Mostrarsi", "Una breve sequenza per chiudere insieme."]], "stepslabel": "Come si svolge", "res": ["Fiducia e orientamento", "Coordinazione", "Relazione con il gruppo"], "reslabel": "Obiettivi", "incl": "attrezzatura adattata, spettacolo d'apertura, progettazione con gli operatori della struttura", "inclabel": "Incluso", "senza": "attività adattate, con gli operatori sempre presenti."}, "11": {"kind": "Formazione per educatori", "title": "Passaggi", "promise": "Il nostro metodo nelle vostre mani, per condurre in autonomia i vostri laboratori.", "facts": ["Educatori e operatori", "3 moduli, 5 incontri da 2 ore", "Gruppi fino a 12 persone", "Dove condurrete i laboratori"], "steps": [["Il metodo", "Conduzione, ritmo e sicurezza."], ["Gli attrezzi", "Propedeutica e basi di ogni disciplina."], ["Il passo avanti", "Livello avanzato, fino all'autonomia."]], "stepslabel": "I tre moduli", "res": ["Un metodo pronto da usare", "Laboratori condotti da soli", "Attrezzi usati in sicurezza"], "reslabel": "Obiettivi", "incl": "attrezzatura durante il corso, 10% di sconto sui materiali, supervisione finale su richiesta", "inclabel": "Incluso", "senza": "non serve saper fare circo per iniziare."}, "12": {"kind": "Laboratorio aperto", "title": "Piazza aperta", "promise": "Il circo arriva nel quartiere, per comuni, associazioni e gruppi, anche senza una sede.", "facts": ["Bambini dai 6 anni", "8 incontri da 2 ore", "Fino a 15 bambini", "Al parco o in palestra"], "steps": [["Il ritmo", "Un mese intenso o due mesi con calma."], ["Imparare", "Giocoleria, equilibrio e acrobatica di base."], ["Lo spettacolo", "Finale, aperto a famiglie e quartiere."]], "stepslabel": "Come si svolge", "res": ["Bambini che si conoscono", "Uno spettacolo per il quartiere", "Spazi pubblici vissuti"], "reslabel": "Obiettivi", "incl": "attrezzatura e spettacolo finale. All'aperto in primavera ed estate, in palestra d'inverno.", "inclabel": "Incluso", "senza": "non serve una sede: si lavora al parco o in palestra."}, "14": {"kind": "Per i centri estivi", "title": "Estate in pista", "promise": "Un'esperienza indimenticabile: settimane di circo che finiscono sotto i riflettori.", "facts": ["Bambini dai 6 anni", "Da 1 a 3 settimane", "Fino a 30 bambini", "Nel vostro centro"], "steps": [["Su misura", "Il programma lo costruiamo con voi."], ["Ogni giorno in pista", "Giocoleria, equilibrio, acrobatica e teatro."], ["Lo spettacolo", "A fine settimana o a fine corso, per le famiglie."]], "stepslabel": "Come si svolge", "res": ["Uno spettacolo per le famiglie", "Abilità nuove ogni settimana", "Bambini orgogliosi"], "reslabel": "Obiettivi", "incl": "attrezzatura, spettacolo finale, progettazione con voi. Su richiesta, pranzo insieme dopo lo spettacolo.", "inclabel": "Incluso", "senza": "se piove si lavora al coperto o si sposta la data."}, "15": {"kind": "Il circo dove volete voi", "title": "Sotto casa", "promise": "Casa, giardino, un parco da far rivivere: portiamo il circo dove volete voi.", "facts": ["Famiglie e homeschooling", "Un pomeriggio o una settimana", "Il gruppo che riunite voi", "Casa, giardino o parco"], "steps": [["Scegliete il posto", "O un'occasione speciale da festeggiare."], ["Riunite il gruppo", "Amici e conoscenti: ognuno versa la sua quota."], ["Arriva il circo", "Un laboratorio di circo tutto per voi."]], "stepslabel": "Come funziona", "res": ["Meno schermi", "Più aria aperta", "Nuove amicizie"], "reslabel": "Obiettivi", "incl": "attrezzatura, progettazione con chi ospita", "inclabel": "Incluso", "senza": "ognuno versa la sua quota, chi ospita non paga per tutti."}, "17": {"kind": "Spettacolo di circo-teatro", "title": "Col naso all'insù", "promise": "Un viaggio magico nel mondo del circo, per grandi e piccini.", "facts": ["Grandi e piccini", "30 minuti", "Pubblico fino a 500 persone", "Chiuso, aperto o in strada"], "steps": [["Cabaret di strada", "Comicità clown e ritmo da piazza."], ["Giocoleria ed equilibri", "Lanci e oggetti in bilico che sfidano la gravità."], ["Il pubblico in scena", "Numeri interattivi, con il pubblico protagonista."]], "stepslabel": "Lo spettacolo", "res": ["Palco 4×4 m", "Soffitto medio-alto al chiuso", "Buona luce in strada"], "reslabel": "Cosa serve", "incl": "attrezzatura di scena", "inclabel": "Incluso", "senza": "funziona al chiuso, all'aperto e in strada."}, "18": {"kind": "Laboratorio per famiglie", "title": "Famiglie in gioco", "promise": "La gioia di imparare insieme: bambini e genitori in pista, nella stessa festa.", "facts": ["Famiglie, bambini dai 6 anni", "2 ore", "Circa 100 bambini con adulti", "Spazio ampio, valutato insieme"], "steps": [["Lo spettacolo", "Un breve numero apre la festa."], ["Cinque postazioni", "Piatti cinesi, palline, cerchi, acrobatica, equilibrio."], ["Il saluto finale", "Un momento collettivo, tutti insieme."]], "stepslabel": "Come si svolge", "res": ["Genitori e figli complici", "Cinque abilità provate", "Tutti in pista, anche i grandi"], "reslabel": "Obiettivi", "incl": "attrezzatura, spettacolo d'apertura, preparazione di 10–12 genitori volontari", "inclabel": "Incluso", "senza": "i genitori volontari li prepariamo noi."}, "19": {"kind": "Avventura a tappe", "title": "La città del circo", "promise": "Un passaporto, nove avventure, un mondo da scoprire.", "facts": ["Bambini dai 6 anni e adulti", "2 ore", "Fino a 150 bambini", "Circa 600–700 m²"], "steps": [["Il passaporto", "Dopo lo spettacolo, ognuno riceve il suo."], ["Nove tappe", "Dal Filo del Brivido alla Corona dell'Equilibrista."], ["Il gran finale", "Un'ultima avventura, tutti insieme."]], "stepslabel": "Come si svolge", "res": ["Libertà di scegliere", "Il coraggio di provare", "Un passaporto pieno di timbri"], "reslabel": "Obiettivi", "incl": "attrezzatura, spettacolo d'apertura, passaporti e timbri. Da voi: 2–3 persone per l'accoglienza.", "inclabel": "Incluso", "senza": "ognuno sceglie il suo percorso, senza code."}, "21": {"kind": "Festa privata", "title": "Compleanno al circo", "promise": "Il compleanno diventa uno spettacolo: prima lo guardano, poi lo fanno.", "facts": ["Bambini dai 6 anni", "2 ore, spettacolo compreso", "Fino a 15 bambini", "Dove volete, con spazio libero"], "steps": [["Lo spettacolo", "30 minuti di circo-teatro per il festeggiato."], ["Il laboratorio", "90 minuti: palline, clave, piatti, cerchi, foulard."], ["Il saluto", "Giochi di squadra, calma e un ultimo applauso."]], "stepslabel": "Come si svolge", "res": ["Il festeggiato protagonista", "Fiducia in sé", "Gioco di squadra"], "reslabel": "Obiettivi", "incl": "attrezzatura per tutti i bambini", "inclabel": "Incluso", "senza": "attrezzatura per tutti, voi pensate solo alla torta."}, "22": {"kind": "Matrimoni ed eventi privati", "title": "Piccoli invitati", "promise": "Voi festeggiate, ai bambini pensiamo noi: un piccolo circo tutto per loro.", "facts": ["I bambini degli invitati", "Le ore che scegliete voi", "Fino a 40 bambini", "Uno spazio dedicato sul posto"], "steps": [["Il campo base", "Un angolo di circo, punto di riferimento dei bambini."], ["Si gioca", "Postazioni di circo da provare liberamente."], ["Gli adulti festeggiano", "I bambini sono in buone mani."]], "stepslabel": "Come si svolge", "res": ["Bambini felici", "Adulti sereni", "Una festa per tutti"], "reslabel": "Obiettivi", "incl": "attrezzatura. Lo spazio lo mette a disposizione chi ospita.", "inclabel": "Incluso", "senza": "i bambini sono seguiti, gli adulti si godono la festa."}, "23": {"kind": "COME LAVORIAMO", "title": "Pensiamo a tutto noi", "promise": "Voi scegliete il format, al resto pensiamo noi.", "facts": ["Scuole, enti e famiglie", "Dal primo contatto alla festa", "Piccoli gruppi e grandi numeri", "In tutta Italia, base in Veneto"], "steps": [["Chiamateci", "Almeno due mesi prima: i calendari si riempiono presto."], ["Progettiamo insieme", "Il format su misura del vostro gruppo."], ["Firmiamo e arriviamo", "Per scuole ed enti, lettera d'incarico: date garantite."]], "stepslabel": "Come funziona", "res": ["Date garantite", "Piano B se piove", "Relazione finale a scuole ed enti"], "reslabel": "Le nostre garanzie", "incl": "attrezzatura e progettazione insieme. Da voi: spazio adatto, assicurazione del luogo, soffitto medio-alto al chiuso.", "inclabel": "Sempre inclusi", "senza": "un solo referente, dal primo contatto alla festa."}};
+const EXTRA=[['Copertina',1,'inizio'],['Chi siamo',2,'chi-siamo'],['Il nostro metodo',3,'metodo'],['Indice',5,'indice'],['Come lavoriamo',23,'come-lavoriamo'],['Contatti',24,'contatti']];
+const stage=document.getElementById('stage'), book=document.getElementById('book'), num=document.getElementById('num');
+const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), hint=document.getElementById('hint');
+const thumbs=document.getElementById('thumbs'), prog=document.querySelector('#prog i'), menu=document.getElementById('menu');
+const readB=document.getElementById('read'), card=document.getElementById('card');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let spread=false, W=0, H=0, leaves=[], ang=[], cur=0, page=0, moving=0;
+
+const loaded=SRC.map(s=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=s}));
+Promise.race([Promise.all(loaded.slice(0,3)),new Promise(r=>setTimeout(r,4000))]).then(()=>document.getElementById('load').remove());
+
+thumbs.innerHTML=TH.map((t,i)=>`<button data-p="${i+1}" aria-label="Pagina ${i+1}" style="background-image:url(${t})"></button>`).join('');
+document.getElementById('secs').innerHTML=SECS.map(s=>`<div class="sec"><button data-p="${s.p}"><span class="sw" style="background:${s.c}"></span><b>${s.name}</b><small>${String(s.p).padStart(2,'0')}</small></button><div class="fm">${s.f.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('')}</div></div>`).join('');
+document.getElementById('extra').innerHTML=EXTRA.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('');
+
+const hots=n=>HOT.filter(h=>h[0]===n).map(([,to,x,y,w,h])=>`<div class="hot" data-p="${to}" role="link" aria-label="Vai a pagina ${to}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`).join('');
+function face(n,cls){return n?`<div class="face ${cls}" style="background-image:url(${SRC[n-1]})">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
+function layout(){
+  const bw=stage.clientWidth-24, bh=stage.clientHeight-20;
+  spread=bw>bh*1.15 && bw>=700;
+  const cols=spread?2:1;
+  H=Math.floor(Math.min(bh, bw/cols*566/400)); W=Math.floor(H*400/566);
+  book.className=spread?'spread':'single';
+  book.style.width=W*cols+'px'; book.style.height=H+'px';
+  const L=spread?N/2:N;
+  book.innerHTML=Array.from({length:L},(_,i)=>`<div class="leaf" style="width:${W}px;height:${H}px;left:${spread?W:0}px">${face(spread?2*i+1:i+1,'f')}${face(spread?2*i+2:0,'b')}</div>`).join('');
+  leaves=[...book.children];
+  cur=target(page+1);
+  ang=leaves.map((_,i)=>i<cur?-180:0);
+  leaves.forEach((l,i)=>paint(i));
+  update();
+}
+// how many leaves are turned when page n (1-based) is showing
+function target(n){return spread?Math.floor(n/2):n-1}
+function paint(i,top){
+  const l=leaves[i], a=ang[i], L=leaves.length;
+  l.style.transform=`rotateY(${a}deg)`;
+  l.style.zIndex=(a<-90?i+1:L-i)+(top?L:0);
+  l.style.setProperty('--s',(Math.sin(-a*Math.PI/180)*.6).toFixed(3));
+  l.style.visibility=(!spread && a<=-179.5)?'hidden':'visible';
+}
+function update(){
+  const L=leaves.length;
+  book.style.transform=spread?`translateX(${cur===0?-W/2:cur===L?W/2:0}px)`:'none';
+  let shown;
+  if(spread){page=cur===0?0:2*cur-1; shown=cur===0?[1]:cur===L?[24]:[2*cur,2*cur+1]; num.textContent=shown.join('–')+' / 24';}
+  else{page=cur; shown=[cur+1]; num.textContent=`${cur+1} / 24`;}
+  prevB.disabled=cur===0; nextB.disabled=cur===L-(spread?0:1);
+  prog.style.width=(shown[shown.length-1]/24*100)+'%';
+  [...thumbs.children].forEach((b,i)=>b.classList.toggle('on',shown.includes(i+1)));
+  const sc=shown.slice().reverse().find(p=>SCHEDE[p]); readB.hidden=!sc; readB.dataset.p=sc||'';
+  const on=thumbs.children[shown[0]-1];
+  thumbs.scrollTo({left:on.offsetLeft-thumbs.clientWidth/2+on.offsetWidth/2,behavior:reduce?'auto':'smooth'});
+}
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function tween(i,to,dur,delay){
+  const from=ang[i], d=reduce?1:dur||Math.max(220,Math.abs(to-from)/180*700);
+  moving++;
+  setTimeout(()=>{
+    const t0=performance.now();
+    if(to>-180) leaves[i].style.visibility='visible';
+    const step=now=>{
+      const t=Math.min(1,(now-t0)/d); ang[i]=from+(to-from)*ease(t); paint(i,true);
+      if(t<1) requestAnimationFrame(step); else {ang[i]=to; paint(i); moving--;}
+    };
+    requestAnimationFrame(step);
+  },reduce?0:delay||0);
+}
+function canNext(){return cur<leaves.length-(spread?0:1)}
+function next(){if(moving||!canNext())return; const i=cur; cur++; update(); tween(i,-180)}
+function prev(){if(moving||cur===0)return; cur--; update(); tween(cur,0)}
+// jump to any page with a quick riffle of the pages in between
+function go(n){
+  n=Math.max(1,Math.min(N,n)); const t=target(n);
+  if(moving||t===cur) return;
+  const from=cur, k=Math.abs(t-from), gap=Math.min(70,450/k), d=k>1?520:700;
+  cur=t; update();
+  if(t>from) for(let i=from;i<t;i++) tween(i,-180,d,(i-from)*gap);
+  else for(let i=from-1;i>=t;i--) tween(i,0,d,(from-1-i)*gap);
+  hideHint();
+}
+function hideHint(){hint.style.opacity=0}
+const esc=t=>String(t??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function openCard(p){const d=SCHEDE[p]; if(!d)return;
+  const L=['Per chi','Durata','Partecipanti','Dove'];
+  document.getElementById('cardB').innerHTML=`<div class="k">${esc(d.kind)}</div><h2>${esc(d.title)}</h2><p class="pr">${esc(d.promise)}</p>
+  <dl>${d.facts.map((f,i)=>f?`<dt>${L[i]}</dt><dd>${esc(f)}</dd>`:'').join('')}</dl>
+  <h3>${esc(d.stepslabel)}</h3><ol>${d.steps.map(([a,b])=>`<li><b>${esc(a)}</b>. ${esc(b)}</li>`).join('')}</ol>
+  <h3>${esc(d.reslabel)}</h3><ul style="margin:0;padding-left:20px">${d.res.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  <h3>${esc(d.inclabel)}</h3><p style="margin:0">${esc(d.incl.charAt(0).toUpperCase()+d.incl.slice(1))}</p>
+  <h3>Senza pensieri</h3><p style="margin:0">${esc(d.senza.charAt(0).toUpperCase()+d.senza.slice(1))}</p>
+  <div class="ac"><a href="tel:+393386472147" style="background:#D9402A">Chiama Michele</a><a href="https://wa.me/393386472147" target="_blank" rel="noopener" style="background:#1F8A4C">Scrivi su WhatsApp</a></div>`;
+  card.classList.add('open'); document.getElementById('cardC').focus(); document.getElementById('cardS').scrollTop=0}
+const closeCard=()=>{card.classList.remove('open'); readB.focus()};
+readB.addEventListener('pointerdown',e=>e.stopPropagation());
+readB.onclick=e=>{e.stopPropagation(); hideHint(); openCard(+readB.dataset.p)};
+document.getElementById('cardC').onclick=closeCard;
+card.addEventListener('click',e=>{if(e.target===card)closeCard()});
+setTimeout(hideHint,5000);
+
+prevB.onclick=()=>{hideHint();prev()}; nextB.onclick=()=>{hideHint();next()};
+thumbs.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b) go(+b.dataset.p)});
+const openMenu=()=>{menu.classList.add('open'); document.getElementById('close').focus()};
+const closeMenu=()=>{menu.classList.remove('open'); document.getElementById('menuB').focus()};
+document.getElementById('menuB').onclick=openMenu;
+document.getElementById('close').onclick=closeMenu;
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b){closeMenu(); setTimeout(()=>go(+b.dataset.p),200)} else if(e.target===menu) closeMenu()});
+addEventListener('keydown',e=>{
+  if(card.classList.contains('open')){if(e.key==='Escape')closeCard(); return}
+  if(menu.classList.contains('open')){if(e.key==='Escape')closeMenu(); return}
+  if(e.key==='ArrowRight'){hideHint();next()} if(e.key==='ArrowLeft'){hideHint();prev()}
+  if(e.key==='Home')go(1); if(e.key==='End')go(N);
+});
+
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(moving||e.button>0)return; drag={x:e.clientX,y:e.clientY,t:performance.now(),dir:0,i:-1}; });
+stage.addEventListener('pointermove',e=>{
+  if(!drag)return; const dx=e.clientX-drag.x;
+  if(!drag.dir){
+    if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-drag.y))return;
+    drag.dir=dx<0?1:-1;
+    if(drag.dir===1&&!canNext()||drag.dir===-1&&cur===0){drag.dir=2;return}
+    drag.i=drag.dir===1?cur:cur-1; leaves[drag.i].style.visibility='visible';
+    stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); hideHint();
+  }
+  if(drag.dir===2)return;
+  const span=(spread?1.6:1.3)*W, p=Math.max(0,Math.min(1,Math.abs(dx)/span));
+  ang[drag.i]=drag.dir===1?-180*p:-180+180*p; paint(drag.i,true);
+});
+function end(e){
+  if(!drag)return; const d=drag; drag=null; stage.classList.remove('drag');
+  if(!d.dir){ // a tap: on a printed row jump there, otherwise right side forward and left side back
+    if(e.type==='pointercancel')return;
+    const h=e.target.closest('.hot'); if(h){go(+h.dataset.p); return}
+    const r=book.getBoundingClientRect(), x=(e.clientX-r.left)/r.width;
+    hideHint(); x>(spread?.5:.4)?next():prev(); return;
+  }
+  if(d.dir===2)return;
+  const dx=e.clientX-d.x, v=Math.abs(dx)/(performance.now()-d.t), i=d.i;
+  const p=d.dir===1?-ang[i]/180:1+ang[i]/180, ok=p>.35||v>.5;
+  if(d.dir===1){ if(ok){cur++;update();tween(i,-180)} else tween(i,0) }
+  else{ if(ok){cur--;update();tween(i,0)} else tween(i,-180) }
+}
+stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end);
+
+// a link can open straight on a section, such as …#scuola or …#feste
+function fromHash(){
+  const h=location.hash.slice(1); if(!h) return;
+  const s=SECS.find(s=>s.id===h), x=EXTRA.find(x=>x[2]===h), m=/^pagina-(\d+)$/.exec(h);
+  const p=s?s.p:x?x[1]:m?+m[1]:0; if(p) go(p);
+}
+addEventListener('hashchange',fromHash);
+
+let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{if(!moving)layout()},150)});
+layout();
+setTimeout(fromHash,300);
+}
+</script>
+</body>
+</html>
