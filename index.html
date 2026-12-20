@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIRCOLLETTIVO CATALOGO 2027</title>
+<title>Circollettivo Marachelle · Catalogo 2027 di circo-teatro: spettacoli, laboratori, feste</title>
+<meta name="description" content="Circollettivo Marachelle: spettacoli, laboratori ed eventi di circo-teatro per scuole, centri estivi, feste e compleanni. In Veneto e in tutta Italia. Sfogliate il catalogo 2027 e create la vostra offerta in 2 minuti.">
+<link rel="canonical" href="https://marachelle32.github.io/catalogo/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PerformingGroup", "@id": "https://marachelle32.github.io/catalogo/#org", "name": "Circollettivo Marachelle", "url": "https://marachelle32.github.io/catalogo/", "telephone": "+39 338 647 2147", "description": "Spettacoli, laboratori ed eventi di circo-teatro per scuole, enti, famiglie e feste.", "founder": {"@type": "Person", "name": "Michele Mattioni"}, "vatID": "IT03052780420", "image": "https://marachelle32.github.io/catalogo/anteprima.jpg", "areaServed": [{"@type": "AdministrativeArea", "name": "Veneto"}, {"@type": "Country", "name": "Italia"}]}</script>
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Circollettivo Marachelle">
 <meta property="og:title" content="CIRCOLLETTIVO CATALOGO 2027">
@@ -214,21 +218,28 @@ html,body{height:100dvh}
 @media(max-width:380px){#row2{gap:6px}#row2 #contact{gap:6px}#row2 #contact .pill{width:44px;min-width:44px;height:46px}#row2 #read svg{display:none}#row2 #read{padding:0 10px}#pvOpen{font-size:14px;padding:0 6px}}
 html.tg #foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 @media(min-width:760px){#row2 #contact .pill{width:auto;height:46px;padding:0 13px;font-size:15px;gap:7px}#row2 #contact .ic{width:26px;height:26px}#pvOpen .ic{display:grid}#pvOpen{padding:0 16px;font-size:16px}}
+
+/* 19/12 sera: un solo pulsante Indice; Scheda in alto a destra; P.IVA nel menu */
+#nav #read{justify-self:end}
+#row2 #pvOpen{flex:1}
+.piva{flex-basis:100%;margin:6px 0 0;font-size:12px;opacity:.65}.piva a{color:inherit}
+#cardB .zlink{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:13.5px;font-weight:700;text-decoration:underline;opacity:.75}
+@media(min-width:760px){#nav{display:flex!important}}
 </style>
 </head>
 <body>
-<div id="stage"><div id="load">Apro il catalogo…</div><div id="book"></div><div id="hint">Scorri per sfogliare · tocca la pagina per ingrandirla</div></div>
+<div id="stage"><div id="load">Apro il catalogo…</div><div id="book"></div><div id="hint">Scorri per sfogliare · tocca la pagina per leggerla</div></div>
 <div id="foot">
     <div id="thumbs" aria-label="Pagine del catalogo"></div>
   <div id="bar">
     <div id="nav">
-      <button id="menuB" class="pill" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Sezioni</button>
+      <button id="menuB" class="pill" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h2M3 9h2M3 13.5h2M8 4.5h7M8 9h7M8 13.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Indice</button>
       <div id="pager"><button id="prev" aria-label="Pagina precedente"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11.5 3 5.5 9l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="num" aria-live="polite">1 / 24</div><button id="next" aria-label="Pagina successiva"><svg width="18" height="18" viewBox="0 0 18 18"><path d="m6.5 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <button id="idxB" class="pill" aria-label="Torna all'indice"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h2M3 9h2M3 13.5h2M8 4.5h7M8 9h7M8 13.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Indice</button>
+      <button id="read" class="pill off" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Scheda</button>
 
     </div>
     <div id="row2">
-<button id="read" class="pill off" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3H9a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Scheda</button>
+
     <div id="contact">
       <a id="call" class="pill" href="tel:+393386472147"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama<span class="l">· 338 6472147</span></a>
       <a id="wa" class="pill" href="https://wa.me/393386472147" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a>
@@ -250,7 +261,7 @@ html.tg #foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <script>
 if(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(navigator.userAgent)) document.documentElement.classList.add('tg');
 {
-const VER='1912g', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
+const VER='1912j', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 // clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
 const HOT=[[5,7,7,37.27,86,4.2],[5,8,7,41.48,86,4.2],[5,10,7,45.68,86,4.2],[5,11,7,49.88,86,4.2],[5,12,7,54.08,86,4.2],[5,14,7,58.28,86,4.2],[5,15,7,62.48,86,4.2],[5,17,7,66.69,86,4.2],[5,18,7,70.89,86,4.2],[5,19,7,75.09,86,4.2],[5,21,7,79.29,86,4.2],[5,22,7,83.49,86,4.2],[5,23,7,87.87,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
@@ -265,7 +276,7 @@ const EXTRA=[['Copertina',1,'inizio'],['Chi siamo',2,'chi-siamo'],['Perché il c
 const stage=document.getElementById('stage'), book=document.getElementById('book'), num=document.getElementById('num');
 const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), hint=document.getElementById('hint');
 const thumbs=document.getElementById('thumbs'), menu=document.getElementById('menu');
-const idxB=document.getElementById('idxB'), readB=document.getElementById('read'), card=document.getElementById('card');
+const readB=document.getElementById('read'), card=document.getElementById('card');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let spread=false, W=0, H=0, leaves=[], ang=[], cur=0, page=0, moving=0;
 
@@ -274,7 +285,7 @@ Promise.race([Promise.all(loaded.slice(0,3)),new Promise(r=>setTimeout(r,4000))]
 
 thumbs.innerHTML=TH.map((t,i)=>`<button data-p="${i+1}" aria-label="Pagina ${i+1}" style="background-image:url(${t})"></button>`).join('');
 document.getElementById('secs').innerHTML=SECS.map(s=>`<div class="sec"><button data-p="${s.p}"><span class="sw" style="background:${s.c}"></span><b>${s.name}</b><small>${String(s.p).padStart(2,'0')}</small></button><div class="fm">${s.f.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('')}</div></div>`).join('');
-document.getElementById('extra').innerHTML=EXTRA.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('');
+document.getElementById('extra').innerHTML=EXTRA.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('')+'<p class="piva"><a href="proposte/">Tutte le proposte in versione testo</a> · Michele Mattioni · P.IVA 03052780420 · <a href="privacy.html">Privacy</a></p>';
 
 const hots=n=>HOT.filter(h=>h[0]===n).map(([,to,x,y,w,h])=>`<div class="hot" data-p="${to}" role="link" aria-label="Vai a pagina ${to}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`).join('');
 function face(n,cls){return n?`<div class="face ${cls}" data-bg="${SRC[n-1]}">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
@@ -314,7 +325,7 @@ function update(){
     [...thumbs.children].forEach((b,i)=>b.classList.toggle('on',shown.includes(i+1)));
   const sc=shown.slice().reverse().find(p=>SCHEDE[p]); readB.classList.toggle('off',!sc); readB.disabled=!sc; readB.dataset.p=sc||'';
   const on=thumbs.children[shown[0]-1];
-  refresh(); idxB.hidden=shown.includes(5);
+  refresh();
   thumbs.scrollTo({left:on.offsetLeft-thumbs.clientWidth/2+on.offsetWidth/2,behavior:reduce?'auto':'smooth'});
 }
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
@@ -354,12 +365,12 @@ function openCard(p){const d=SCHEDE[p]; if(!d)return;
   <h3>${esc(d.reslabel)}</h3><ul style="margin:0;padding-left:20px">${d.res.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
   <h3>${esc(d.inclabel)}</h3><p style="margin:0">${esc(d.incl.charAt(0).toUpperCase()+d.incl.slice(1))}</p>
   <h3>Senza pensieri</h3><p style="margin:0">${esc(d.senza.charAt(0).toUpperCase()+d.senza.slice(1))}</p>
-  <div class="ac"><a href="tel:+393386472147"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a><a href="https://wa.me/393386472147" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a></div>`;
+  <div class="ac"><a href="tel:+393386472147"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a><a href="https://wa.me/393386472147" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a></div><button class="zlink" data-z="${p}">Vedi la pagina del catalogo</button>`;
   card.classList.add('open'); document.getElementById('cardC').focus(); document.getElementById('cardS').scrollTop=0}
 const closeCard=()=>{card.classList.remove('open'); readB.focus()};
 readB.onclick=e=>{e.stopPropagation(); hideHint(); openCard(+readB.dataset.p)};
 document.getElementById('cardC').onclick=closeCard;
-card.addEventListener('click',e=>{if(e.target===card)closeCard()});
+card.addEventListener('click',e=>{if(e.target===card)return closeCard(); const z=e.target.closest('.zlink'); if(z){card.classList.remove('open'); zOpen(+z.dataset.z)}});
 setTimeout(hideHint,5000);
 
 prevB.onclick=()=>{hideHint();prev()}; nextB.onclick=()=>{hideHint();next()};
@@ -367,7 +378,6 @@ thumbs.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b) 
 const openMenu=()=>{menu.classList.add('open'); document.getElementById('close').focus()};
 const closeMenu=()=>{menu.classList.remove('open'); document.getElementById('menuB').focus()};
 document.getElementById('menuB').onclick=openMenu;
-idxB.onclick=()=>{hideHint(); go(5)};
 document.getElementById('close').onclick=closeMenu;
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-p]'); if(b){closeMenu(); setTimeout(()=>go(+b.dataset.p),200)} else if(e.target===menu) closeMenu()});
 addEventListener('keydown',e=>{
@@ -407,7 +417,7 @@ function end(e){
     hideHint();
     if(x<(spread?.1:.2)) return prev();
     if(x>(spread?.9:.8)) return next();
-    if(!spread) return zOpen(cur+1);
+    if(!spread) return SCHEDE[cur+1]?openCard(cur+1):zOpen(cur+1);
     const L=leaves.length, pg=x<.5?(cur>0?2*cur:0):(cur<L?2*cur+1:0);
     if(pg) zOpen(pg); return;
   }
@@ -485,7 +495,7 @@ layout();
 setTimeout(fromHash,300);
 }
 </script>
-<script src="disponibilita.js?v=1912g"></script>
-<script src="preventivo.js?v=1912g"></script>
+<script src="disponibilita.js?v=1912j"></script>
+<script src="preventivo.js?v=1912j"></script>
 </body>
 </html>

@@ -3,9 +3,18 @@
 //   "giallo" = c'è già qualche impegno, si può chiedere
 //   "rosso"  = occupato: si può comunque indicare come preferenza
 // Negli slot si possono segnare fasce orarie già prese (per ora nessuna).
-// Dati di Michele del 19/12/2026. Se è collegato il Foglio Google (foglioCSV in preventivo.js), vale il foglio.
+// Dati di Michele del 19/12/2026 (aggiunti rossi 23/12–3/1). Se è collegato il Foglio Google (foglioCSV in preventivo.js), vale il foglio.
 window.DISPONIBILITA = {
   giorni: {
+    "2026-12-23": "rosso",
+    "2026-12-24": "rosso",
+    "2026-12-25": "rosso",
+    "2026-12-26": "rosso",
+    "2026-12-27": "rosso",
+    "2026-12-28": "rosso",
+    "2026-12-29": "rosso",
+    "2026-12-30": "rosso",
+    "2026-12-31": "rosso",
     "2027-01-01": "rosso",
     "2027-01-02": "rosso",
     "2027-01-03": "rosso",

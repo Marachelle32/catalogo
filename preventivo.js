@@ -338,4 +338,6 @@ btn.onclick=()=>open(($('#read')||{}).dataset?.p);
 const cardB=$('#cardB');
 if(cardB) new MutationObserver(()=>{const ac=cardB.querySelector('.ac'); if(ac&&!ac.querySelector('.pvcard')){const b=document.createElement('a'); b.href='#'; b.className='pvcard'; b.innerHTML='<span class="ic p"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg></span>Crea la tua offerta'; b.onclick=e=>{e.preventDefault(); const p=($('#read')||{}).dataset?.p; $('#cardC').click(); open(p)}; ac.insertBefore(b,ac.firstChild)}}).observe(cardB,{childList:true});
 if(location.hash==='#preventivo') setTimeout(()=>open(),300);
+// link diretto: …/#offerta-21 apre il modulo con quel format
+{const m=/^#offerta-(\d+)$/.exec(location.hash); if(m) setTimeout(()=>open(m[1]),500)}
 })();
