@@ -225,6 +225,37 @@ html.tg #foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .piva{flex-basis:100%;margin:6px 0 0;font-size:12px;opacity:.65}.piva a{color:inherit}
 #cardB .zlink{all:unset;cursor:pointer;display:block;margin:14px auto 0;font-size:13.5px;font-weight:700;text-decoration:underline;opacity:.75}
 @media(min-width:760px){#nav{display:flex!important}}
+
+/* patch23: come funziona + regalo di Natale */
+#howto{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#howto li{display:flex;flex-direction:column;gap:5px;background:rgba(27,26,23,.05);border-radius:12px;padding:9px 9px 10px;font-size:13px;line-height:1.2;font-weight:600;color:#1B1A17}
+#howto li[data-pv]{cursor:pointer;background:rgba(231,178,58,.28)}
+#howto b{width:22px;height:22px;border-radius:50%;background:#1B1A17;color:#F3EADB;display:grid;place-items:center;font-size:12px}
+#xmasM{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.3;color:#1B1A17;background:#fff3;border:1.5px dashed #D9402A;border-radius:12px;padding:9px 12px;margin:0 0 14px;cursor:pointer}
+#xmasM b{color:#D9402A}
+#pvOpen{position:relative;overflow:visible}
+#pvOpen .xmas{position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:#D9402A;color:#F3EADB;font-size:10.5px;font-weight:800;line-height:1;padding:3px 8px 4px;border-radius:999px;white-space:nowrap;letter-spacing:.01em;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#row2{padding-top:6px}
+@media(min-width:760px){#row2{padding-top:0}}
+
+/* patch24: community WhatsApp */
+#commM{display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:12px 14px;border-radius:14px;background:#25D3661f;border:1.5px solid #25D366;color:#1B1A17;text-decoration:none;font-size:14px;line-height:1.3}
+#commM .ic{flex:none;width:34px;height:34px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center}
+#pvOk .pvcomm{margin-top:12px;background:#1F8A4C;border-color:#1F8A4C;color:#fff;justify-content:center;text-align:center;padding:0 18px;line-height:1.2;font-size:16px}
+#pvOk>.pvh{display:block;margin-top:6px}
+
+/* patch25: riepilogo prima dell'invio */
+.pvrr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 12px;font-size:14px;line-height:1.3}
+.pvrr dt{color:#6E6860}.pvrr dd{margin:0;font-weight:600}
+#pvOk .pvpdf{margin-top:12px}
+
+/* patch26: guida all'invio */
+.pvhow{list-style:none;margin:16px 0 4px;padding:12px;display:grid;gap:8px;background:rgba(31,138,76,.1);border-radius:14px}
+.pvhow li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.3}
+.pvhow b{flex:none;width:22px;height:22px;border-radius:50%;background:#1F8A4C;color:#fff;display:grid;place-items:center;font-size:12px}
+.pvhow strong{color:#1F8A4C}
+#pvAsk .pvbig,#pvDone .pvbig{margin-top:10px;width:100%;box-sizing:border-box}
+#pvAsk .pvre{background:transparent;color:#1B1A17;border:1.5px solid #1B1A17}
 </style>
 </head>
 <body>
@@ -254,14 +285,16 @@ html.tg #foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
     <button id="close" aria-label="Chiudi"><svg width="16" height="16" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <h2>Scegliete l'esperienza che fa per voi</h2>
     <p>Toccate la sezione o direttamente la proposta che vi interessa.</p>
+    <ol id="howto" aria-label="Come funziona"><li><b>1</b><span>Scegliete la proposta</span></li><li data-pv role="button" tabindex="0"><b>2</b><span>Create la vostra offerta in 2 minuti</span></li><li><b>3</b><span>Ricevete il preventivo e vi richiamiamo</span></li></ol>
     <div id="secs"></div>
+    <a id="commM" href="https://chat.whatsapp.com/BiCltRM5Xae1Ov2zsv6xjt" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><span><b>Entrate nella community WhatsApp</b><br>Novità, date libere e offerte, sempre aggiornati.</span></a>
     <div class="small" id="extra"></div>
   </div>
 </div>
 <script>
 if(window.TelegramWebviewProxy||window.TelegramWebview||/Telegram/i.test(navigator.userAgent)) document.documentElement.classList.add('tg');
 {
-const VER='1912j', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
+const VER='2012d', N=24, SRC=Array.from({length:N},(_,i)=>'p/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 const TH=Array.from({length:N},(_,i)=>'t/'+String(i+1).padStart(2,'0')+'.jpg?v='+VER);
 // clickable rows printed on the index and on each section opener: [page, goes to, left %, top %, width %, height %]
 const HOT=[[5,7,7,37.27,86,4.2],[5,8,7,41.48,86,4.2],[5,10,7,45.68,86,4.2],[5,11,7,49.88,86,4.2],[5,12,7,54.08,86,4.2],[5,14,7,58.28,86,4.2],[5,15,7,62.48,86,4.2],[5,17,7,66.69,86,4.2],[5,18,7,70.89,86,4.2],[5,19,7,75.09,86,4.2],[5,21,7,79.29,86,4.2],[5,22,7,83.49,86,4.2],[5,23,7,87.87,86,3.71],[6,7,7,61.76,86,8.08],[6,8,7,69.84,86,8.08],[9,10,7,65.74,86,8.08],[9,11,7,73.82,86,8.08],[9,12,7,81.9,86,8.08],[13,14,7,46.97,86,8.08],[13,15,7,55.05,86,8.08],[16,17,7,48.17,86,8.08],[16,18,7,56.25,86,8.08],[16,19,7,64.33,86,8.08],[20,21,7,44.44,86,8.08],[20,22,7,52.52,86,8.08]];
@@ -495,7 +528,7 @@ layout();
 setTimeout(fromHash,300);
 }
 </script>
-<script src="disponibilita.js?v=1912j"></script>
-<script src="preventivo.js?v=1912j"></script>
+<script src="disponibilita.js?v=2012d"></script>
+<script src="preventivo.js?v=2012d"></script>
 </body>
 </html>

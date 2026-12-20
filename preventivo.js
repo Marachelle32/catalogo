@@ -10,7 +10,7 @@ const CFG={
   slot:['8-10','10-12','12-14','14-16','16-18','18-20','20-22','22-24'],
   // come si scompone il budget per scuole ed enti (somma 100)
   voci:[['Progettazione e coordinamento',15],['Conduzione artistica e pedagogica',60],['Attrezzatura e materiali',15],['Trasporto e logistica',10]],
-  mostraOperatori:false,             // Rich 19/12: per ora non mostrare gli operatori
+  mostraOperatori:true,              // Rich 20/12: operatori solo nell'offerta finale
   minBambiniGrandi:75,                // Famiglie in gioco, La città del circo, La festa grande
   piccoliInvitati:750,                // cifra fissa
   // Foglio Google pubblicato come CSV (colonne: data AAAA-MM-GG | stato giallo/rosso | fasce occupate es. 14-16 16-18)
@@ -52,11 +52,9 @@ const INCL={
   citta:['Spettacolo d\u2019apertura','Passaporto, nove tappe e timbri','Ognuno sceglie il suo percorso, senza code'],
   festa:['Spettacolo d\u2019apertura','Progettazione con la scuola o il comitato','Attrezzatura per tutti'],
   piccoli:['Un piccolo circo tutto per i bambini, in uno spazio dedicato','Bambini sempre seguiti, gli adulti si godono la festa','Attrezzatura per tutti']};
-// operatori coinvolti (DA CONFERMARE con Michele)
-const OPS=(f,S)=>{const n=S.n||0;
-  if(f==='compleanno') return n<=20?'1 artista-educatore':'2 artisti-educatori';
-  if(f==='naso') return S.formula==='lab'&&n>20?'2 artisti':'1 artista in scena';
-  return S.vol?'2 artisti-educatori e i genitori volontari preparati da noi':'2 artisti-educatori e 2–3 persone vostre all\u2019accoglienza'};
+// operatori (Rich 20/12): fino a 20 bambini 1, fino a 80 2, fino a 100 3, fino a 150 4
+const OPS=(f,S)=>{const n=(f==='naso'&&S.formula!=='lab')?0:(S.n||0);
+  return n<=20?'1':n<=80?'2':n<=100?'3':n<=150?'4':'da definire insieme'};
 
 const D=window.DISPONIBILITA||{giorni:{},slot:{}};
 if(CFG.foglioCSV) fetch(CFG.foglioCSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
@@ -193,7 +191,7 @@ function offerta(c){
   if(m==='quota'&&c.n&&!(S.f==='naso'&&S.formula!=='lab')) after=`<p class="pvq">Circa <b>${eur(Math.ceil(c.tot/c.n))}</b> a bambino: facile da dividere tra le famiglie.</p>`;
   if(m==='voci'){let r=c.tot; after=`<table class="pvv">${CFG.voci.map(([v,p],i)=>{const x=i<CFG.voci.length-1?Math.round(c.tot*p/100):r; r-=x; return `<tr><td>${v}</td><td>${eur(x)}</td></tr>`}).join('')}</table>`}
   return `<div class="pvo"><div class="pvk">La vostra proposta</div><h2>${esc(c.nome)}</h2><p class="pvp">${esc(c.sub)}</p>
-  <ul class="pvi">${c.incl.map(i=>`<li>${esc(i)}</li>`).join('')}<li>Durata: ${c.durata}</li>${CFG.mostraOperatori?`<li>Con voi: ${esc(c.ops)}</li>`:''}</ul>
+  <ul class="pvi">${c.incl.map(i=>`<li>${esc(i)}</li>`).join('')}<li>Durata: ${c.durata}</li>${CFG.mostraOperatori?`<li>Operatori: ${esc(c.ops)}</li>`:''}</ul>
   <table class="pvt">${rows}<tr class="tot"><td>Totale</td><td>${eur(c.tot)}</td></tr></table>${after}
   <p class="pvh">Prezzo finale, senza IVA da aggiungere. Stima senza impegno, la confermiamo dopo una breve telefonata. Per fermare la data basta un acconto del 20% (${eur(c.acc)}).</p></div>`}
 
@@ -207,9 +205,10 @@ function riepilogo(){
   else if(f.t==='grandi') {r.push(['Bambini',S.n]); r.push(['Genitori volontari',S.vol?'sì':'no']); r.push(['Anche i genitori giocano',S.gioc?'sì':'no'])}
   else {r.push(['Partecipanti',S.n]); if(S.note) r.push(['Note',S.note])}
   if(S.palline) r.push(['Extra','Set di 3 palline per ogni invitato']);
+  if(c&&CFG.mostraOperatori) r.push(['Operatori',c.ops]);
   r.push(['Dove',S.comune+(S.luogo?', '+S.luogo.toLowerCase():'')]);
   r.push(['Data',S.nodata?'da decidere':`${dataLunga(S.data)}, ore ${orari(S.slot)}${D.giorni[S.data]==='rosso'?' (giorno occupato, preferenza)':''}`]);
-  if(c) r.push(['Stima',eur(c.tot)+(c.sc?` (sconto di Natale incluso)`:'')]);
+  if(natale()) r.push(['Regalo di Natale',`−${Math.round(CFG.natale.sconto*100)}%, richiesta entro il ${dataLunga(CFG.natale.fino).replace(/^\D+/,'').replace(/ \d{4}$/,'')}`]);
   return r}
 function rifCode(){if(!S.code) S.code='MAR-'+iso(today).slice(5).replace('-','')+'-'+String(Math.floor(1000+Math.random()*9000)); return S.code}
 function waText(){
@@ -234,45 +233,48 @@ function pdfRiepilogo(){
     doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.setTextColor(...ink); doc.text('Circollettivo Marachelle',M,y);
     doc.setFillColor(...red); doc.circle(W-M-3,y-2,3,'F');
     doc.setDrawColor(...grey); doc.setLineDashPattern([0.6,1.6],0); doc.setLineWidth(.5); doc.line(M,y+6,W-M-9,y+6); doc.setLineDashPattern([],0);
-    y+=22; doc.setFontSize(22); doc.text('Riepilogo della vostra richiesta',M,y);
+    y+=22; doc.setFontSize(22); doc.text(c?'Il vostro preventivo':'Riepilogo della vostra richiesta',M,y);
     y+=8; doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...grey);
     doc.text(T(`Rif. ${rifCode()} · ${dataLunga(iso(today))}`),M,y);
-    const sec=(t)=>{y+=13; doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setTextColor(...red); doc.text(t.toUpperCase(),M,y); y+=2.5; doc.setDrawColor(...ink); doc.setLineWidth(.3); doc.line(M,y,W-M,y); y+=6.5};
+    const sec=(t)=>{y+=9.5; doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setTextColor(...red); doc.text(t.toUpperCase(),M,y); y+=2.5; doc.setDrawColor(...ink); doc.setLineWidth(.3); doc.line(M,y,W-M,y); y+=6.5};
     const row=(k,v)=>{doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...grey); doc.text(T(k),M,y);
       doc.setTextColor(...ink); const L=doc.splitTextToSize(T(v),W-M-70); doc.text(L,M+50,y); y+=L.length*5+1.8};
     sec('La richiesta'); r.filter(x=>x[0]!=='Stima').forEach(([k,v])=>row(k,String(v)));
     sec('Contatti'); row('Nome',S.nome); row('Telefono',S.tel); row('Email',S.mail); if(S.rich) row('Richiamateci','di '+S.rich.toLowerCase());
-    if(c){sec('La stima');
+    if(c){sec('Cosa comprende'); [...c.incl,'Durata: '+c.durata].forEach(t=>{doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...ink); const L=doc.splitTextToSize(T('•  '+t),W-M*2); doc.text(L,M,y); y+=L.length*5+1.2});
+      sec('Il preventivo');
       const money=(a,v,b)=>{doc.setFont('helvetica',b?'bold':'normal'); doc.setFontSize(b?12:10.5); doc.setTextColor(...ink); const L=doc.splitTextToSize(T(a),W-M*2-35); doc.text(L,M,y); doc.text(T(v),W-M,y,{align:'right'}); y+=L.length*5+1.8};
       c.L.forEach(([a,v])=>money(a,eur(v)));
       if(c.gift) money('In regalo: '+c.gift,'0 €');
       if(c.sc) money(`${CFG.natale.nome} -${CFG.natale.sconto*100}%`,'-'+eur(c.sc));
       y+=1; doc.setDrawColor(...ink); doc.line(M,y-3.5,W-M,y-3.5); y+=1.5; money('Totale',eur(c.tot),true);
       y+=2; doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...grey);
-      const nt=doc.splitTextToSize(T(`Prezzo finale, senza IVA da aggiungere. È una stima senza impegno: la confermiamo dopo una breve telefonata. Per fermare la data basta un acconto del 20%, cioè ${c.acc} euro. Se piove troviamo insieme un altro spazio o un'altra data, senza costi.`),W-M*2);
+      const nt=doc.splitTextToSize(T(`Prezzo finale, senza IVA da aggiungere. Preventivo senza impegno: lo confermiamo insieme con una breve telefonata. Per fermare la data basta un acconto del 20%, cioè ${c.acc} euro. Se piove troviamo insieme un altro spazio o un'altra data, senza costi.`),W-M*2);
       doc.text(nt,M,y); y+=nt.length*4.6}
     else {sec('Il preventivo'); doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...ink); const nt=doc.splitTextToSize('Questa proposta la costruiamo su misura: vi mandiamo il preventivo entro 24 ore.',W-M*2); doc.text(nt,M,y); y+=nt.length*5}
-    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink); doc.text('Ci sentiamo presto!',M,268);
+    const fy=Math.max(268,y+10); doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink); doc.text('Ci sentiamo presto!',M,fy);
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...grey);
-    doc.text(T(`Michele · +39 338 647 2147 · marachelle32.github.io/catalogo`),M,275);
-    const name=`Riepilogo Marachelle ${rifCode()}.pdf`;
+    doc.text(T(`Michele · +39 338 647 2147 · marachelle32.github.io/catalogo`),M,fy+7);
+    const name=`${c?'Preventivo':'Riepilogo'} Marachelle ${rifCode()}.pdf`;
     let file=null; try{file=new File([doc.output('blob')],name,{type:'application/pdf'})}catch(e){}
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:'Riepilogo della richiesta'}).catch(e=>{if(e&&e.name!=='AbortError') doc.save(name)});
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],title:c?'Preventivo Marachelle':'Riepilogo della richiesta'}).catch(e=>{if(e&&e.name!=='AbortError') doc.save(name)});
     else doc.save(name);
   })()}
 
 function fine(){
   const c=calc();
-  return (c?offerta(c):`<div class="pvo"><div class="pvk">Preventivo su misura</div><h2>${esc(F[S.f].n)}</h2><p class="pvp">${esc(F[S.f].sub)}</p><p>Ogni percorso lo costruiamo sul vostro gruppo: con i dati che ci avete dato vi mandiamo il preventivo <b>entro 24 ore</b>.</p></div>`)+
+  const rr=riepilogo().filter(x=>x[0]!=='Chi organizza'&&x[0]!=='Proposta');
+  return `<div class="pvo"><div class="pvk">Il vostro riepilogo</div><h2>${esc(c?c.nome:F[S.f].n)}</h2><dl class="pvrr">${rr.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p>${c?`Inviate la richiesta: subito dopo potete <b>scaricare il vostro preventivo in PDF</b>${natale()?`, con il regalo di Natale già applicato`:''}.`:`Inviate la richiesta: questa proposta la costruiamo su misura e vi mandiamo il <b>preventivo entro 24 ore</b>.`}</p></div>`+
   `<h3>Come vi chiamate?</h3><input id="pvNome" type="text" autocomplete="name" placeholder="Nome e cognome, o nome dell\u2019ente" value="${esc(S.nome)}">
   <h3>Telefono</h3><input id="pvTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Es. 333 123 4567" value="${esc(S.tel)}">
   <h3>Email</h3><input id="pvMail" type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" value="${esc(S.mail)}">
   <h3>Quando preferite che vi chiamiamo?</h3><div class="pvrow">${['Mattina','Pomeriggio','Sera'].map(o=>ch('rich',o,o)).join('')}</div>
-  <div class="pvact"><a id="pvWa" class="pvbig wa" target="_blank" rel="noopener" href="#"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>Invia e fermate la data</a>
+  <ol class="pvhow"><li><b>1</b><span>Premete <i>Invia la richiesta</i>: si apre WhatsApp con il messaggio già scritto</span></li><li><b>2</b><span>In WhatsApp premete <strong>Invia ➤</strong>, altrimenti la richiesta non ci arriva</span></li><li><b>3</b><span>${c?'Tornate qui e scaricate il vostro preventivo':'Tornate qui: il preventivo su misura arriva entro 24 ore'}</span></li></ol>
+  <div class="pvact"><a id="pvWa" class="pvbig wa" target="_blank" rel="noopener" href="#"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>Invia la richiesta</a>
   <a class="pvbig" href="tel:+${CFG.tel}"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a></div>
   <p class="pvh pvpriv">Usiamo nome, telefono ed email solo per rispondervi: il sito non salva nulla. <a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></p>
-  <p class="pvh">Ci arriva il riepilogo su WhatsApp e uno dei nostri trapezisti vi richiamerà entro 24 ore per confermare tutto insieme.</p>
-  <div id="pvOk" hidden><b>Grazie!</b> Abbiamo tenuto da parte la vostra richiesta. Inviateci anche il riepilogo in PDF: resta nella chat, per voi e per noi.<button id="pvPdf" class="pvbig pvpdf" type="button"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Invia o salva il riepilogo (PDF)</button></div>`}
+  <p class="pvh">La richiesta ci arriva su WhatsApp e uno dei nostri trapezisti vi richiama entro 24 ore per confermare tutto insieme.</p>
+  <div id="pvOk" hidden><div id="pvAsk"><b>Avete premuto Invia ➤ in WhatsApp?</b> Controllate la chat: se il messaggio non è partito, la richiesta non ci arriva.<button id="pvSent" class="pvbig wa" type="button">Sì, l’ho inviato</button><a id="pvRe" class="pvbig pvre" target="_blank" rel="noopener" href="#">Non ancora: riapri WhatsApp</a></div><div id="pvDone" hidden><b>Grazie!</b> ${c?'La richiesta è partita. Ecco il vostro preventivo, da tenere o da girare a chi decide con voi.':'La richiesta è partita: entro 24 ore vi mandiamo il preventivo su misura.'}<button id="pvPdf" class="pvbig pvpdf" type="button"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${c?'Scarica il vostro preventivo (PDF)':'Scarica il riepilogo (PDF)'}</button><a class="pvbig pvcomm" href="https://chat.whatsapp.com/BiCltRM5Xae1Ov2zsv6xjt" target="_blank" rel="noopener">Entrate nella nostra community WhatsApp</a><span class="pvh">Novità, date libere e offerte, sempre aggiornati.</span></div></div>`}
 
 function valid(){
   const id=steps()[step]; let ok=true;
@@ -306,7 +308,8 @@ ui.addEventListener('click',e=>{
   if(e.target.closest('#pvPdf')){pdfRiepilogo(); return}
   const sl=e.target.closest('[data-sl]'); if(sl){const x=sl.dataset.sl; S.slot=S.slot.includes(x)?S.slot.filter(y=>y!==x):[...S.slot,x].sort((a,b)=>CFG.slot.indexOf(a)-CFG.slot.indexOf(b)); sl.classList.toggle('on'); valid(); return}
   if(e.target.closest('[data-nd]')){S.nodata=!S.nodata; if(S.nodata){S.data='';S.slot=[]} render(); return}
-  const w=e.target.closest('#pvWa'); if(w){if(w.classList.contains('dis')){e.preventDefault(); const f=S.nome.trim().length<2?'#pvNome':S.tel.replace(/\D/g,'').length<8?'#pvTel':'#pvMail'; $(f).focus(); $(f).classList.add('pverr'); return} setTimeout(()=>{$('#pvOk').hidden=false},400)}
+  const w=e.target.closest('#pvWa'); if(w){if(w.classList.contains('dis')){e.preventDefault(); const f=S.nome.trim().length<2?'#pvNome':S.tel.replace(/\D/g,'').length<8?'#pvTel':'#pvMail'; $(f).focus(); $(f).classList.add('pverr'); return} setTimeout(()=>{$('#pvOk').hidden=false; $('#pvAsk').hidden=false; $('#pvDone').hidden=true; $('#pvRe').href=w.href; $('#pvOk').scrollIntoView({block:'nearest',behavior:'smooth'})},400)}
+  if(e.target.closest('#pvSent')){$('#pvAsk').hidden=true; $('#pvDone').hidden=false; $('#pvOk').scrollIntoView({block:'nearest',behavior:'smooth'}); return}
 });
 ui.addEventListener('input',e=>{
   if(e.target.id==='pvCom') S.comune=e.target.value;
@@ -340,4 +343,12 @@ if(cardB) new MutationObserver(()=>{const ac=cardB.querySelector('.ac'); if(ac&&
 if(location.hash==='#preventivo') setTimeout(()=>open(),300);
 // link diretto: …/#offerta-21 apre il modulo con quel format
 {const m=/^#offerta-(\d+)$/.exec(location.hash); if(m) setTimeout(()=>open(m[1]),500)}
+// Regalo di Natale: etichetta sul pulsante e riga nel menu, spariscono da sole dopo CFG.natale.fino
+if(natale()){
+  const pc=Math.round(CFG.natale.sconto*100), fino=dataLunga(CFG.natale.fino).replace(/^\D+/,'').replace(/ \d{4}$/,'');
+  const tag=document.createElement('span'); tag.className='xmas'; tag.textContent=`Natale −${pc}% · entro il ${fino}`; btn.appendChild(tag);
+  btn.setAttribute('aria-label',`Crea la tua offerta: regalo di Natale −${pc}% prenotando entro il ${fino}`);
+  const how=$('#howto'); if(how){const x=document.createElement('button'); x.id='xmasM'; x.innerHTML=`<b>Regalo di Natale</b> −${pc}% se prenotate una data entro il ${fino}`; x.onclick=()=>{$('#close')&&$('#close').click(); open()}; how.after(x)}
+}
+{const h2=document.querySelector('#howto [data-pv]'); if(h2) h2.onclick=()=>{$('#close')&&$('#close').click(); open()}}
 })();

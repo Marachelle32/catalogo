@@ -138,8 +138,9 @@ $('parse').onclick=()=>{
   $('sub').value=F.sub||''; $('inc').value=(F.inc||[]).join('\n'); $('gift').value=F.gift||'';
   const det=[]; ['Invitati','Formula','Bambini','Partecipanti','Ore','Genitori volontari','Anche i genitori giocano','Extra','Dove','Data','Note'].forEach(k=>{const v=get(k); if(v) det.push(k+': '+v)});
   $('det').value=det.join('\n');
+  {const o=get('Operatori'); if(o) $('ops').value=/^\d+$/.test(o)?o+(o==='1'?' operatore':' operatori'):o}
   const nb=/(\d+)/.exec(get('Bambini')||get('Invitati')||get('Partecipanti')||get('Formula')); $('nb').value=nb?nb[1]:'';
-  const n=nb?+nb[1]:0, natale=/Natale/.test(get('Stima')); if(natale) $('nat').checked=true;
+  const n=nb?+nb[1]:0, natale=/Natale/.test(get('Stima')+get('Regalo di Natale')); if(natale) $('nat').checked=true;
   const fx=n<=20?'fino a 20':'da 21 a 40', lines=[];
   if(f==='Compleanno al circo'){const e35=/3–5/.test(get('Invitati')); lines.push([`Compleanno al circo · ${n} invitati`, e35?(n<=20?400:600):(n<=20?300:600)]);
     if(/palline/i.test(get('Extra'))) lines.push([`Set di 3 palline per ogni invitato, costruite insieme · ${n} × 5 €`,5*n]);
