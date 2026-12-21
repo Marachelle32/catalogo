@@ -113,6 +113,9 @@ const $=id=>document.getElementById(id);
 const CAT=[['famiglia','Famiglia o privato','tot'],['comitato','Comitato genitori o di classe','quota'],['gruppo','Gruppo informale o homeschooling','quota'],['assinf','Associazione informale','quota'],['ass','Associazione (APS, ODV, sportiva)','voci'],['coop','Cooperativa sociale o ente del terzo settore','voci'],['scuola','Scuola pubblica','voci'],['paritaria','Scuola paritaria o privata','voci'],['comune','Comune o ente pubblico','voci'],['centro','Centro estivo','voci'],['azienda','Azienda, locale o wedding planner','tot']];
 const VOCI=[['Progettazione e coordinamento',15],['Conduzione artistica e pedagogica',60],['Attrezzatura e materiali',15],['Trasporto e logistica',10]];
 const FMT={
+ 'Festa di compleanno':{sub:'Due ore di circo per il compleanno: prima uno spettacolo, poi tutti i bambini provano.',inc:['Spettacolo di 15 minuti e laboratorio di 1 ora e 45','Attrezzatura per ogni bambino','Il festeggiato protagonista del gran finale']},
+ 'Festa della scuola':{sub:'La festa di primavera o di fine anno diventa una festa di circo per tutta la scuola.',inc:['Spettacolo d’apertura','Cinque postazioni di circo per bambini e genitori','Attrezzatura per tutti']},
+ 'Festa privata':{sub:'Eventi privati e matrimoni: un angolo di circo per i bambini, mentre gli adulti festeggiano.',inc:['Un piccolo circo tutto per i bambini, in uno spazio dedicato','Bambini sempre seguiti, gli adulti si godono la festa','Attrezzatura per tutti']},
  'Compleanno al circo':{sub:'Il compleanno diventa uno spettacolo: prima lo guardano, poi lo fanno.',inc:['Spettacolo di 15 minuti e laboratorio di 1 ora e 45','Attrezzatura per ogni bambino','Il festeggiato protagonista del gran finale']},
  "Col naso all'insù":{sub:'Un viaggio magico nel mondo del circo, per grandi e piccini.',inc:['Spettacolo di circo-teatro di 30 minuti','Attrezzatura di scena e musica']},
  'Famiglie in gioco':{sub:'La gioia di imparare insieme: bambini e genitori in pista, nella stessa festa.',inc:['Spettacolo d’apertura','Postazioni di circo per bambini e adulti','Preparazione dei genitori volontari'],gift:'Laboratorio di formazione al circo-teatro per i genitori volontari, 2 ore'},
@@ -142,11 +145,11 @@ $('parse').onclick=()=>{
   const nb=/(\d+)/.exec(get('Bambini')||get('Invitati')||get('Partecipanti')||get('Formula')); $('nb').value=nb?nb[1]:'';
   const n=nb?+nb[1]:0, natale=/Natale/.test(get('Stima')+get('Regalo di Natale')); if(natale) $('nat').checked=true;
   const fx=n<=20?'fino a 20':'da 21 a 40', lines=[];
-  if(f==='Compleanno al circo'){const e35=/3–5/.test(get('Invitati')); lines.push([`Compleanno al circo · ${n} invitati`, e35?(n<=20?400:600):(n<=20?300:600)]);
+  if(f==='Compleanno al circo'||f==='Festa di compleanno'){const e35=/3–5/.test(get('Invitati')); lines.push([`${f} · ${n} invitati`, e35?(n<=20?400:600):(n<=20?300:600)]);
     if(/palline/i.test(get('Extra'))) lines.push([`Set di 3 palline per ogni invitato, costruite insieme · ${n} × 5 €`,5*n]);
 }
   else if(f==="Col naso all'insù"){ if(/laboratorio/i.test(get('Formula'))){lines.push([`Col naso all'insù, spettacolo + laboratorio · ${n} bambini`, n<=20?500:600]); $('inc').value='Spettacolo di 30 minuti\nLaboratorio di 30 minuti in cui i bambini provano gli attrezzi'} else lines.push(["Col naso all'insù, spettacolo di 30 minuti",300])}
-  else if(f==='Piccoli invitati') lines.push([`Piccoli invitati · fino a ${n} bambini`,750]);
+  else if(f==='Piccoli invitati'||f==='Festa privata') lines.push([`${f} · fino a ${n} bambini`,750]);
   else if(FMT[f]){const vol=/s[iì]/i.test(get('Genitori volontari')); const nf=Math.max(n,75); lines.push([n<75?`${f} · quota minima ${nf} bambini × ${vol?10:15} €`:`${f} · ${n} bambini × ${vol?10:15} €`, nf*(vol?10:15)]); if(vol) $('gift').value=FMT['Famiglie in gioco'].gift;}
   $('lin').value=lines.length?lines.map(l=>l.join(' ; ')).join('\n'):`${f} ; `;
   draw();
