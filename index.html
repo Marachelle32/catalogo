@@ -320,7 +320,7 @@ document.getElementById('secs').innerHTML=SECS.map(s=>`<div class="sec"><button 
 document.getElementById('extra').innerHTML=EXTRA.map(([n,p])=>`<button data-p="${p}">${n}</button>`).join('')+'<p class="piva"><a href="proposte/">Tutte le proposte in versione testo</a> · Michele Mattioni · P.IVA 03052780420 · <a href="privacy.html">Privacy</a></p>';
 
 const hots=n=>HOT.filter(h=>h[0]===n).map(([,to,x,y,w,h])=>`<div class="hot" data-p="${to}" role="link" aria-label="Vai a pagina ${to}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`).join('');
-function face(n,cls){return n?`<div class="face ${cls}" data-bg="${SRC[n-1]}">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
+function face(n,cls){return n&&n<=N?`<div class="face ${cls}" data-bg="${SRC[n-1]}">${hots(n)}</div>`:`<div class="face ${cls} blank"></div>`}
 function layout(){
   const pad=stage.clientWidth<700?0:24, bw=stage.clientWidth-pad, bh=stage.clientHeight-(pad?20:6);
   spread=bw>bh*1.15 && bw>=700;
@@ -328,7 +328,7 @@ function layout(){
   H=Math.floor(Math.min(bh, bw/cols*566/400)); W=Math.floor(H*400/566);
   book.className=spread?'spread':'single';
   book.style.width=W*cols+'px'; book.style.height=H+'px';
-  const L=spread?N/2:N;
+  const L=spread?Math.ceil(N/2):N;
   book.innerHTML=Array.from({length:L},(_,i)=>`<div class="leaf" style="width:${W}px;height:${H}px;left:${spread?W:0}px">${face(spread?2*i+1:i+1,'f')}${face(spread?2*i+2:0,'b')}</div>`).join('');
   leaves=[...book.children];
   cur=target(page+1);
@@ -353,7 +353,7 @@ function update(){
   let shown;
   if(spread){page=cur===0?0:2*cur-1; shown=cur===0?[1]:cur===L?[N]:[2*cur,2*cur+1]; num.textContent=shown.join('–')+' / '+N;}
   else{page=cur; shown=[cur+1]; num.textContent=`${cur+1} / ${N}`;}
-  prevB.disabled=cur===0; nextB.disabled=cur===L-(spread?0:1);
+  prevB.disabled=cur===0; nextB.disabled=cur>=maxC();
     [...thumbs.children].forEach((b,i)=>b.classList.toggle('on',shown.includes(i+1)));
   const sc=shown.slice().reverse().find(p=>SCHEDE[p]); readB.classList.toggle('off',!sc); readB.disabled=!sc; readB.dataset.p=sc||'';
   const on=thumbs.children[shown[0]-1];
@@ -374,7 +374,8 @@ function tween(i,to,dur,delay){
     requestAnimationFrame(step);
   },reduce?0:delay||0);
 }
-function canNext(){return cur<leaves.length-(spread?0:1)}
+function maxC(){return spread?Math.floor(N/2):N-1}
+function canNext(){return cur<maxC()}
 function next(){if(moving||!canNext())return; const i=cur; cur++; update(); tween(i,-180)}
 function prev(){if(moving||cur===0)return; cur--; update(); tween(cur,0)}
 // jump to any page with a quick riffle of the pages in between
@@ -390,9 +391,8 @@ function go(n){
 function hideHint(){hint.style.opacity=0}
 const esc=t=>String(t??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function openCard(p){const d=SCHEDE[p]; if(!d)return;
-  document.getElementById('cardB').innerHTML=`<div class="k" style="color:${d.col}">${esc(d.cat)}</div><h2>${esc(d.title)}</h2><p class="pr">${esc(d.promise)}</p>
-  <div class="kx" style="--c:${d.col}">${d.key.map(([a,b,c])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b>${c?`<span>${esc(c)}</span>`:''}</div>`).join('')}</div>
-  <dl>${d.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+  document.getElementById('cardB').innerHTML=`<div class="k">${esc(d.cat)}</div><h2>${esc(d.title)}</h2><p class="pr">${esc(d.promise)}</p>
+  <dl>${d.key.map(([a,b,c])=>`<dt>${esc(a)}</dt><dd>${esc(b)}${c?' · '+esc(c):''}</dd>`).join('')}${d.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
   <div class="ac"><a href="tel:+393386472147"><span class="ic t"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Chiama ora</a><a href="https://wa.me/393386472147" target="_blank" rel="noopener"><span class="ic w"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>WhatsApp</a></div><button class="zlink" data-z="${p}">Vedi la pagina del catalogo</button>`;
   card.classList.add('open'); document.getElementById('cardC').focus(); document.getElementById('cardS').scrollTop=0}
 const closeCard=()=>{card.classList.remove('open'); readB.focus()};

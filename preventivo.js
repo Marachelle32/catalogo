@@ -39,7 +39,7 @@ const F={
 const GRUPPI=[['Laboratori circo-teatro','#EC8547',['quartiere','scuola','sociale']],
               ['Eventi','#8A3B4F',['compleanno','festa','privata']]];
 // chi organizza: solo le opzioni che hanno senso per la proposta scelta (compleanno: famiglia, senza chiedere)
-const CATF={quartiere:['comune','ass','assinf','gruppo'],scuola:['scuola','paritaria'],sociale:['coop','ass','comune'],compleanno:['famiglia'],festa:['comitato','scuola','paritaria'],privata:['famiglia','azienda']};
+const CATF={quartiere:['famiglia','gruppo','assinf','ass','comune'],scuola:['scuola','paritaria'],sociale:['famiglia','coop','ass','comune'],compleanno:['famiglia'],festa:['famiglia','comitato','scuola','paritaria'],privata:['famiglia','azienda']};
 const INCL={
   compleanno:['Spettacolo di 15 minuti dedicato al festeggiato e laboratorio di 1 ora e 45','Attrezzatura per ogni bambino','Il festeggiato protagonista del gran finale'],
   naso:['Spettacolo di circo-teatro di 30 minuti','Attrezzatura di scena e musica','Funziona al chiuso, all\u2019aperto e in strada'],
@@ -320,7 +320,7 @@ next.onclick=go1;
 back.onclick=()=>{if(step){step--; render()}};
 let lastFocus=null;
 function open(p){lastFocus=document.activeElement;
-  const k=Object.keys(F).find(k=>F[k].p===+p); if(k&&S.f!==k&&step===0){S.f=k; const cf=CATF[k]||[]; S.cat=cf.length===1?cf[0]:''} if(k&&step===0) step=1;
+  const k=Object.keys(F).find(k=>F[k].p===+p); if(k&&S.f!==k){S.f=k; S.n=0;S.formula='';S.vol=null;S.gioc=null;S.eta='';S.palline=null;S.ore=''; const cf=CATF[k]||[]; S.cat=cf.length===1?cf[0]:''; step=1} else if(k&&step===0) step=1;
   if(step===steps().length-1&&$('#pvOk')&&!$('#pvOk').hidden){reset(); if(k){S.f=k; const cf=CATF[k]||[]; S.cat=cf.length===1?cf[0]:''; step=1}}
   render(); ui.classList.add('open'); $('#pvX').focus()}
 function close(){ui.classList.remove('open'); lastFocus&&lastFocus.focus()}
